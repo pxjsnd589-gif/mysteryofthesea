@@ -57,9 +57,11 @@ function initClockPathPuzzle(puzzle) {
   container.innerHTML = `
     <div class="puzzle-clock">
       <div class="clock-instructions">
-        <h4>📜 信纸内容</h4>
+        <h4>📜 泛黄的信纸</h4>
+        <p class="clock-quote">「当指针连成线，真相便会浮现。」</p>
         <div class="letter-lines" id="letter-lines"></div>
-        <p class="clock-tip">点击信纸行 → 在钟面上按顺序点击数字 → 确认本行</p>
+        <p class="clock-tip">💡 点击信纸行 → 在钟面上按顺序点击数字 → 确认本行<br>
+        连线的轨迹会形成阿拉伯数字！</p>
       </div>
       <div class="clock-face-container">
         <canvas id="clock-canvas" width="280" height="280"></canvas>
@@ -76,9 +78,9 @@ function initClockPathPuzzle(puzzle) {
       </div>
     </div>
     <div class="puzzle-actions">
-      <button class="pixel-btn" id="confirm-line-btn">确认本行</button>
-      <button class="pixel-btn" id="reset-line-btn">重置当前行</button>
-      <button class="pixel-btn primary" id="submit-puzzle-btn">提交答案</button>
+      <button class="pixel-btn" id="confirm-line-btn">✓ 确认本行</button>
+      <button class="pixel-btn" id="reset-line-btn">↺ 重置当前行</button>
+      <button class="pixel-btn primary" id="submit-puzzle-btn">🔓 提交密码</button>
     </div>
   `;
   
@@ -101,6 +103,12 @@ function initClockPathPuzzle(puzzle) {
     input.addEventListener('input', (e) => {
       const idx = parseInt(e.target.dataset.idx);
       currentPuzzleState.userInputs[idx] = e.target.value;
+      
+      // 自动跳到下一个输入框
+      if (e.target.value && idx < 3) {
+        document.querySelector(`.digit-slot-input[data-idx="${idx + 1}"]`).focus();
+      }
+      
       checkPuzzleComplete();
     });
   });
@@ -257,39 +265,45 @@ function recognizeClockShape(points) {
   // 根据连线点序列识别数字形状
   const key = points.join('-');
   
-  // 精确匹配
+  // 精确匹配（按 PRD 设计）
   const exactMap = {
-    '10-2-8-4': '2',
-    '12-6': '0',
-    '9-3-11-5-7-1': '7',
+    '10-2-8-4': '2',           // Z 形 → 2
+    '12-2-4-6-8-10-12': '0',   // 完整圆圈 → 0
+    '10-2-7': '7',             // 7 形 → 7
+    '1-7': '1',                // 斜线 → 1
   };
   
   if (exactMap[key]) return exactMap[key];
   
-  // 模糊匹配 - 数字 2 的形状（类似 Z 或 2）
+  // 模糊匹配 - 数字 2 的形状（Z 或类似形状）
   if (points.length === 4) {
     const hasTopRight = points.includes(10) || points.includes(11) || points.includes(1) || points.includes(2);
     const hasBottomLeft = points.includes(7) || points.includes(8) || points.includes(4) || points.includes(5);
     if (hasTopRight && hasBottomLeft) return '2';
   }
   
-  // 数字 0 - 垂直线（12点到6点）
-  if (points.length === 2) {
-    if ((points.includes(12) && points.includes(6)) || 
-        (points.includes(6) && points.includes(12))) {
+  // 数字 0 - 完整圆圈（起点和终点都是12）
+  if (points.length >= 6) {
+    if (points[0] === 12 && points[points.length - 1] === 12) {
       return '0';
     }
-    // 也可能是 1
+  }
+  
+  // 数字 7 - 三点连线形成 7 形
+  if (points.length === 3) {
+    if (points.includes(10) && points.includes(2) && points.includes(7)) {
+      return '7';
+    }
+  }
+  
+  // 数字 1 - 两点斜线（1点到7点）
+  if (points.length === 2) {
+    if ((points[0] === 1 && points[1] === 7) || (points[0] === 7 && points[1] === 1)) {
+      return '1';
+    }
+    // 其他两点连线也可能是 1
     return '1';
   }
-  
-  // 数字 7 - 复杂折线
-  if (points.length >= 5) {
-    if (points.includes(9) && points.includes(3)) return '7';
-  }
-  
-  // 数字 1 - 简单的两点连线
-  if (points.length === 2) return '1';
   
   return '?';
 }
