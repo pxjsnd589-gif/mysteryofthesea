@@ -423,6 +423,7 @@ function initBinaryDecodePuzzle(puzzle) {
     input.addEventListener('input', (e) => {
       const idx = parseInt(e.target.dataset.idx);
       currentPuzzleState.userInputs[idx] = e.target.value;
+      console.log('Input changed:', idx, e.target.value, 'Current inputs:', currentPuzzleState.userInputs);
       
       // 自动跳到下一个输入框
       if (e.target.value && idx < 2) {
@@ -432,9 +433,14 @@ function initBinaryDecodePuzzle(puzzle) {
     });
   });
   
-  document.getElementById('submit-puzzle-btn').addEventListener('click', () => submitPuzzleAnswer(puzzle));
+  const submitBtn = document.getElementById('submit-puzzle-btn');
+  submitBtn.addEventListener('click', () => {
+    console.log('Submit button clicked, inputs:', currentPuzzleState.userInputs);
+    submitPuzzleAnswer(puzzle);
+  });
   
   currentPuzzleState.userInputs = ['', '', ''];
+  console.log('Binary puzzle initialized, userInputs:', currentPuzzleState.userInputs);
 }
 
 
@@ -643,6 +649,7 @@ function checkPuzzleComplete() {
     case 'binaryDecode':
     case 'snakeBinary':
       isComplete = currentPuzzleState.userInputs.filter(d => d).length === 3;
+      console.log('Checking puzzle complete for binary:', currentPuzzleState.userInputs, 'isComplete:', isComplete);
       break;
     case 'morseDial':
       isComplete = currentPuzzleState.userInputs.length === 6;
@@ -652,13 +659,16 @@ function checkPuzzleComplete() {
   const submitBtn = document.getElementById('submit-puzzle-btn');
   if (submitBtn) {
     submitBtn.disabled = !isComplete;
+    console.log('Submit button disabled:', submitBtn.disabled, 'isComplete:', isComplete);
   }
   
   currentPuzzleState.isComplete = isComplete;
 }
 
 function submitPuzzleAnswer(puzzle) {
+  console.log('submitPuzzleAnswer called with puzzle:', puzzle.id, 'userInputs:', currentPuzzleState.userInputs);
   const userAnswer = currentPuzzleState.userInputs.join('');
+  console.log('User answer:', userAnswer, 'Expected solution:', puzzle.solution);
   const attempts = incrementPuzzleAttempts(puzzle.id);
   
   if (userAnswer === puzzle.solution) {
