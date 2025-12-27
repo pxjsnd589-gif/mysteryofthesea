@@ -126,14 +126,8 @@ function renderExplore() {
   
   UI.poiMap.innerHTML = '';
   
-  // 添加场景背景
-  const sceneId = dayData.sceneId;
-  if (sceneId) {
-    const bgDiv = document.createElement('div');
-    bgDiv.className = 'scene-background';
-    bgDiv.style.backgroundImage = `url('assets/poi/${sceneId}.svg')`;
-    UI.poiMap.appendChild(bgDiv);
-  }
+  // 场景背景已通过CSS设置，不需要在这里添加
+  // 如果需要动态背景，应该设置到 #explore-screen 而不是 #poi-map
   
   dayData.pois.forEach(poi => {
     const card = document.createElement('div');
