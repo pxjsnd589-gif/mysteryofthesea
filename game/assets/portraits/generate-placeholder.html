@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生成谜题占位图</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      background: #1a1a2e;
+      color: #d4a574;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 1200px;
+    }
+    
+    .preview-card {
+      background: #252540;
+      border: 2px solid #d4a574;
+      padding: 15px;
+      text-align: center;
+    }
+    
+    canvas {
+      width: 100%;
+      height: auto;
+      image-rendering: pixelated;
+      border: 2px solid #d4a574;
+      margin: 10px 0;
+    }
+    
+    button {
+      background: #d4a574;
+      color: #1a1a2e;
+      border: none;
+      padding: 10px 20px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    
+    button:hover {
+      background: #f4d03f;
+    }
+    
+    h1 {
+      text-align: center;
+      color: #f4d03f;
+    }
+    
+    .instructions {
+      background: #252540;
+      border: 2px solid #d4a574;
+      padding: 20px;
+      max-width: 800px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎨 谜题占位图生成器</h1>
+  
+  <div class="instructions">
+    <h3>使用说明：</h3>
+    <ol>
+      <li>下方显示了所有谜题类型的占位图预览</li>
+      <li>点击"下载"按钮保存对应的PNG图片</li>
+      <li>将下载的图片重命名为 <code>default.png</code></li>
+      <li>替换 <code>game/assets/portraits/default.png</code></li>
+    </ol>
+  </div>
+
+  <div class="preview-grid" id="previewGrid"></div>
+
+  <script>
+    const placeholders = [
+      {
+        name: '谜题提示',
+        icon: '🔍',
+        bgColor: '#2d2d44',
+        iconColor: '#d4a574'
+      },
+      {
+        name: '调查发现',
+        icon: '📋',
+        bgColor: '#2d3d44',
+        iconColor: '#74c7d4'
+      },
+      {
+        name: '系统消息',
+        icon: '💡',
+        bgColor: '#3d2d44',
+        iconColor: '#f4d03f'
+      },
+      {
+        name: '证据线索',
+        icon: '🔎',
+        bgColor: '#2d4434',
+        iconColor: '#74d487'
+      },
+      {
+        name: '像素风格',
+        icon: '?',
+        bgColor: '#1a1a2e',
+        iconColor: '#d4a574',
+        isPixel: true
+      }
+    ];
+
+    function createPixelArtCanvas(size = 256) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      
+      // 背景
+      ctx.fillStyle = '#1a1a2e';
+      ctx.fillRect(0, 0, size, size);
+      
+      // 边框
+      ctx.strokeStyle = '#d4a574';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(4, 4, size - 8, size - 8);
+      
+      // 绘制像素风格问号
+      const pixelSize = size / 16;
+      const pattern = [
+        [0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0],
+        [0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0],
+        [0,0,1,1,1,0,0,0,0,1,1,1,0,0,0,0],
+        [0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0],
+        [0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0],
+        [0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0],
+        [0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+      ];
+      
+      ctx.fillStyle = '#d4a574';
+      for (let y = 0; y < 16; y++) {
+        for (let x = 0; x < 16; x++) {
+          if (pattern[y][x] === 1) {
+            ctx.fillRect(x * pixelSize, y * pixelSize, pixelSize, pixelSize);
+          }
+        }
+      }
+      
+      return canvas;
+    }
+
+    function createCanvas(config) {
+      const canvas = document.createElement('canvas');
+      const size = 256;
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      
+      if (config.isPixel) {
+        return createPixelArtCanvas(size);
+      }
+      
+      // 背景渐变
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, config.bgColor);
+      gradient.addColorStop(1, adjustBrightness(config.bgColor, -20));
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+      
+      // 装饰性网格
+      ctx.strokeStyle = 'rgba(212, 165, 116, 0.1)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < size; i += 32) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, size);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, i);
+        ctx.lineTo(size, i);
+        ctx.stroke();
+      }
+      
+      // 边框
+      ctx.strokeStyle = '#d4a574';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(2, 2, size - 4, size - 4);
+      
+      // 图标
+      ctx.font = 'bold 120px Arial';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      
+      // 图标阴影
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
+      ctx.fillText(config.icon, size / 2 + 3, size / 2 + 3);
+      
+      // 图标主体
+      ctx.fillStyle = config.iconColor;
+      ctx.fillText(config.icon, size / 2, size / 2);
+      
+      return canvas;
+    }
+    
+    function adjustBrightness(hex, percent) {
+      const num = parseInt(hex.replace('#', ''), 16);
+      const amt = Math.round(2.55 * percent);
+      const R = (num >> 16) + amt;
+      const G = (num >> 8 & 0x00FF) + amt;
+      const B = (num & 0x0000FF) + amt;
+      return '#' + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+        (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+        (B < 255 ? B < 1 ? 0 : B : 255))
+        .toString(16).slice(1);
+    }
+    
+    function downloadCanvas(canvas, filename) {
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+    
+    // 生成所有预览
+    const grid = document.getElementById('previewGrid');
+    
+    placeholders.forEach((config, index) => {
+      const card = document.createElement('div');
+      card.className = 'preview-card';
+      
+      const title = document.createElement('h3');
+      title.textContent = config.name;
+      card.appendChild(title);
+      
+      const canvas = createCanvas(config);
+      card.appendChild(canvas);
+      
+      const btn = document.createElement('button');
+      btn.textContent = '下载 PNG';
+      btn.onclick = () => downloadCanvas(canvas, `placeholder_${index + 1}.png`);
+      card.appendChild(btn);
+      
+      grid.appendChild(card);
+    });
+    
+    // 自动生成推荐的default.png
+    const recommendedCanvas = createPixelArtCanvas(256);
+    const recommendedCard = document.createElement('div');
+    recommendedCard.className = 'preview-card';
+    recommendedCard.style.gridColumn = '1 / -1';
+    recommendedCard.style.background = '#3d2d44';
+    
+    const recommendedTitle = document.createElement('h2');
+    recommendedTitle.textContent = '⭐ 推荐使用（default.png）';
+    recommendedTitle.style.color = '#f4d03f';
+    recommendedCard.appendChild(recommendedTitle);
+    
+    recommendedCard.appendChild(recommendedCanvas);
+    
+    const recommendedBtn = document.createElement('button');
+    recommendedBtn.textContent = '⬇️ 下载为 default.png';
+    recommendedBtn.style.fontSize = '16px';
+    recommendedBtn.style.padding = '15px 30px';
+    recommendedBtn.onclick = () => downloadCanvas(recommendedCanvas, 'default.png');
+    recommendedCard.appendChild(recommendedBtn);
+    
+    grid.insertBefore(recommendedCard, grid.firstChild);
+  </script>
+</body>
+</html>

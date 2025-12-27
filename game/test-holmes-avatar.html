@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>福尔摩斯头像测试</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/character-theme.css">
+  <style>
+    body {
+      padding: 40px;
+      background: var(--bg-dark);
+    }
+    .test-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .test-section {
+      background: var(--bg-medium);
+      border: 2px solid var(--gold);
+      padding: 30px;
+      margin-bottom: 30px;
+    }
+    .test-section h2 {
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .avatar-test {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      margin: 20px 0;
+    }
+    .avatar-info {
+      flex: 1;
+    }
+    .status {
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 10px;
+    }
+    .status.success {
+      background: #4ade80;
+      color: #1a1a2e;
+    }
+    .status.error {
+      background: #f87171;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="test-container">
+    <h1 style="color: var(--gold);">🕵️ 福尔摩斯头像测试</h1>
+    
+    <div class="test-section">
+      <h2>1. 直接 IMG 标签测试</h2>
+      <div class="avatar-test">
+        <img src="assets/portraits/holmes.png" alt="福尔摩斯" style="width: 128px; height: 128px; border: 2px solid var(--gold);">
+        <div class="avatar-info">
+          <p><strong>路径:</strong> assets/portraits/holmes.png</p>
+          <p><strong>尺寸:</strong> 128x128px</p>
+          <p id="img-status"></p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="test-section">
+      <h2>2. Holmes Avatar 样式测试</h2>
+      <div class="avatar-test">
+        <div class="holmes-avatar">
+          <img src="assets/portraits/holmes.png" alt="福尔摩斯" id="holmes-img">
+        </div>
+        <div class="avatar-info">
+          <p><strong>容器尺寸:</strong> 64x64px</p>
+          <p><strong>样式:</strong> .holmes-avatar</p>
+          <p id="holmes-status"></p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="test-section">
+      <h2>3. Holmes 面板完整测试</h2>
+      <button class="pixel-btn primary" onclick="showHolmesTest()">打开 Holmes 面板</button>
+    </div>
+    
+    <div class="test-section">
+      <h2>4. 所有角色头像测试</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+        <div style="text-align: center;">
+          <div class="holmes-avatar" style="margin: 0 auto;">
+            <img src="assets/portraits/watson.png" alt="华生">
+          </div>
+          <p style="margin-top: 10px;">华生</p>
+        </div>
+        <div style="text-align: center;">
+          <div class="holmes-avatar" style="margin: 0 auto;">
+            <img src="assets/portraits/holmes.png" alt="福尔摩斯">
+          </div>
+          <p style="margin-top: 10px;">福尔摩斯</p>
+        </div>
+        <div style="text-align: center;">
+          <div class="holmes-avatar" style="margin: 0 auto;">
+            <img src="assets/portraits/xiangcong.png" alt="香葱">
+          </div>
+          <p style="margin-top: 10px;">香葱</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Holmes 面板 -->
+  <aside id="holmes-panel" class="hidden">
+    <div class="holmes-chat-container">
+      <div class="holmes-header">
+        <div class="holmes-avatar">
+          <img src="assets/portraits/holmes.png" alt="福尔摩斯">
+        </div>
+        <div class="holmes-title">
+          <span class="holmes-name">夏洛克·福尔摩斯</span>
+          <span class="holmes-subtitle">咨询侦探</span>
+        </div>
+        <button class="pixel-btn small" onclick="hideHolmesTest()">×</button>
+      </div>
+      <div class="holmes-chat-history" style="padding: 20px;">
+        <div class="chat-message holmes">
+          <span class="sender">福尔摩斯</span>
+          华生，头像显示正常吗？
+        </div>
+      </div>
+    </div>
+  </aside>
+  
+  <div id="overlay" class="overlay hidden" onclick="hideHolmesTest()"></div>
+  
+  <script>
+    // 检查图片加载状态
+    window.addEventListener('load', () => {
+      const img = document.querySelector('img[src="assets/portraits/holmes.png"]');
+      const imgStatus = document.getElementById('img-status');
+      
+      if (img.complete && img.naturalHeight !== 0) {
+        imgStatus.innerHTML = '<span class="status success">✅ 图片加载成功</span>';
+        imgStatus.innerHTML += `<br><small>实际尺寸: ${img.naturalWidth}x${img.naturalHeight}px</small>`;
+      } else {
+        imgStatus.innerHTML = '<span class="status error">❌ 图片加载失败</span>';
+      }
+      
+      // 检查 Holmes avatar
+      const holmesImg = document.getElementById('holmes-img');
+      const holmesStatus = document.getElementById('holmes-status');
+      
+      if (holmesImg.complete && holmesImg.naturalHeight !== 0) {
+        holmesStatus.innerHTML = '<span class="status success">✅ Holmes 头像正常</span>';
+      } else {
+        holmesStatus.innerHTML = '<span class="status error">❌ Holmes 头像异常</span>';
+      }
+      
+      // 监听图片加载错误
+      document.querySelectorAll('img').forEach(img => {
+        img.addEventListener('error', (e) => {
+          console.error('图片加载失败:', e.target.src);
+          e.target.style.display = 'none';
+          e.target.parentElement.innerHTML = '❌ 加载失败';
+        });
+      });
+    });
+    
+    function showHolmesTest() {
+      document.getElementById('holmes-panel').classList.remove('hidden');
+      document.getElementById('overlay').classList.remove('hidden');
+    }
+    
+    function hideHolmesTest() {
+      document.getElementById('holmes-panel').classList.add('hidden');
+      document.getElementById('overlay').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>

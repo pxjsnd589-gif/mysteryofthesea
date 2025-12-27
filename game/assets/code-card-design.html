@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>代码卡设计 - 第二天谜题</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      background: #1a1a2e;
+      color: #d4a574;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+    
+    h1 {
+      color: #f4d03f;
+      text-align: center;
+    }
+    
+    .card-container {
+      background: #f5f5dc;
+      border: 4px solid #8b7355;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      max-width: 500px;
+      position: relative;
+    }
+    
+    .card-title {
+      font-size: 14px;
+      color: #333;
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: bold;
+      border-bottom: 2px solid #8b7355;
+      padding-bottom: 10px;
+    }
+    
+    .card-instruction {
+      font-size: 12px;
+      color: #666;
+      text-align: center;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    
+    .binary-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin: 20px 0;
+      padding: 20px;
+      background: #fff;
+      border: 2px solid #333;
+    }
+    
+    .binary-cell {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: bold;
+      border: 2px solid #333;
+      background: #fff;
+    }
+    
+    .binary-cell.on {
+      background: #000;
+      color: #fff;
+    }
+    
+    .binary-cell.off {
+      background: #fff;
+      color: #000;
+    }
+    
+    .arrow {
+      font-size: 20px;
+      color: #d00;
+      font-weight: bold;
+    }
+    
+    .row-label {
+      text-align: right;
+      padding-right: 10px;
+      color: #d00;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    
+    .card-hint {
+      font-size: 11px;
+      color: #999;
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px dashed #ccc;
+    }
+    
+    .legend {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 15px 0;
+      font-size: 14px;
+      color: #333;
+    }
+    
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .legend-box {
+      width: 30px;
+      height: 30px;
+      border: 2px solid #333;
+    }
+    
+    .legend-box.on {
+      background: #000;
+    }
+    
+    .legend-box.off {
+      background: #fff;
+    }
+    
+    .info-panel {
+      background: #252540;
+      border: 2px solid #d4a574;
+      padding: 20px;
+      max-width: 600px;
+      line-height: 1.8;
+    }
+    
+    .info-panel h3 {
+      color: #f4d03f;
+      margin-top: 0;
+    }
+    
+    .solution {
+      background: #2d2d44;
+      padding: 15px;
+      margin: 15px 0;
+      border-left: 4px solid #d4a574;
+    }
+    
+    .binary-sequence {
+      font-family: 'Courier New', monospace;
+      font-size: 18px;
+      color: #f4d03f;
+      letter-spacing: 3px;
+    }
+    
+    button {
+      background: #d4a574;
+      color: #1a1a2e;
+      border: none;
+      padding: 12px 24px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 10px;
+    }
+    
+    button:hover {
+      background: #f4d03f;
+    }
+    
+    .download-section {
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎴 代码卡设计 - 第二天谜题</h1>
+  
+  <div class="info-panel">
+    <h3>📖 谜题说明</h3>
+    <p><strong>场景：</strong>第一天破解时钟谜题后，从宝箱中获得这张代码卡</p>
+    <p><strong>目标：</strong>破译卡片上的二进制数字，找到旅店的房间号（305）</p>
+    <p><strong>关键提示：</strong>"开 = 1，关 = 0" + "斗折蛇行地读取"</p>
+    
+    <div class="solution">
+      <strong>解题步骤：</strong><br>
+      1. 按箭头方向读取：→ 0 1 0 0 0 1，然后 ← 0 1 0 0 1 0<br>
+      2. 连起来：<span class="binary-sequence">0 1 0 0 0 1 0 1 0 0 1 0</span><br>
+      3. 分成三组（每组4位）：<span class="binary-sequence">0011 0000 0101</span><br>
+      4. 转换成十进制：3, 0, 5<br>
+      5. 答案：<strong style="color: #f4d03f; font-size: 20px;">305</strong>
+    </div>
+  </div>
+
+  <div class="card-container">
+    <div class="card-title">
+      🔐 机密代码卡 - CLASSIFIED CODE CARD
+    </div>
+    
+    <div class="card-instruction">
+      「找到那个房间，但请记住，只有计算机才能读懂它的名字。」
+    </div>
+    
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-box on"></div>
+        <span>开 = 1</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-box off"></div>
+        <span>关 = 0</span>
+      </div>
+    </div>
+    
+    <div class="binary-grid" id="binaryGrid"></div>
+    
+    <div class="card-hint">
+      提示：按箭头方向读，从左到右，再从右到左...<br>
+      斗折蛇行，真相自现
+    </div>
+  </div>
+  
+  <div class="download-section">
+    <button onclick="downloadCard()">📥 下载代码卡图片</button>
+    <button onclick="downloadBlank()">📄 下载空白模板</button>
+  </div>
+  
+  <div class="info-panel">
+    <h3>🎨 设计说明</h3>
+    <p><strong>视觉风格：</strong>复古打印卡片，类似打孔卡或早期计算机卡片</p>
+    <p><strong>颜色：</strong>米黄色纸张，黑色方块，红色箭头</p>
+    <p><strong>尺寸建议：</strong>可以打印成实体卡片（名片大小或更大）</p>
+    <p><strong>游戏中使用：</strong>玩家点击"打印的代码卡"POI时显示此图案</p>
+  </div>
+
+  <script>
+    // 二进制序列：010001010010
+    // 按蛇形排列：
+    // → 0 1 0 0 0 1
+    // ← 0 1 0 0 1 0
+    
+    const sequence = '010001010010';
+    const grid = document.getElementById('binaryGrid');
+    
+    // 第一行（从左到右）
+    const row1 = [
+      { type: 'arrow', content: '→' },
+      ...sequence.slice(0, 6).split('').map(bit => ({
+        type: 'cell',
+        value: bit,
+        isOn: bit === '1'
+      }))
+    ];
+    
+    // 第二行（从右到左）
+    const row2 = [
+      { type: 'arrow', content: '←' },
+      ...sequence.slice(6, 12).split('').reverse().map(bit => ({
+        type: 'cell',
+        value: bit,
+        isOn: bit === '1'
+      }))
+    ];
+    
+    // 渲染第一行
+    row1.forEach(item => {
+      const div = document.createElement('div');
+      if (item.type === 'arrow') {
+        div.className = 'row-label';
+        div.textContent = item.content;
+      } else {
+        div.className = `binary-cell ${item.isOn ? 'on' : 'off'}`;
+        div.textContent = item.value;
+      }
+      grid.appendChild(div);
+    });
+    
+    // 渲染第二行
+    row2.forEach(item => {
+      const div = document.createElement('div');
+      if (item.type === 'arrow') {
+        div.className = 'row-label';
+        div.textContent = item.content;
+      } else {
+        div.className = `binary-cell ${item.isOn ? 'on' : 'off'}`;
+        div.textContent = item.value;
+      }
+      grid.appendChild(div);
+    });
+    
+    function downloadCard() {
+      // 使用html2canvas或类似库来截图
+      alert('提示：请使用浏览器的截图功能（Cmd/Ctrl + Shift + S）来保存代码卡图片，\n或者右键点击卡片区域选择"保存图片"');
+    }
+    
+    function downloadBlank() {
+      alert('空白模板功能：\n你可以修改JavaScript中的sequence变量来生成不同的代码卡。\n例如：const sequence = "111000111000";');
+    }
+  </script>
+</body>
+</html>

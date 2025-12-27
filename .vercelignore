@@ -1,0 +1,7 @@
+node_modules
+.git
+*.md
+test-*.html
+DEPLOY.md
+FINAL_CHECK_REPORT.md
+PRE_DEPLOYMENT_CHECKLIST.md

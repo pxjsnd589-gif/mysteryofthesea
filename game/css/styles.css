@@ -321,6 +321,25 @@ body {
   text-align: center;
 }
 
+.clue-portrait {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 20px;
+  border: 3px solid var(--gold);
+  background: var(--bg-dark);
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(212, 165, 116, 0.3);
+}
+
+.clue-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
 .clue-card h3, .dayend-card h3 {
   font-family: 'VT323', monospace;
   font-size: 24px;
@@ -419,15 +438,14 @@ body {
   box-shadow: 0 0 15px rgba(212, 165, 116, 0.3);
   z-index: 201;
 }
-}
 
 .dialog-portrait img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  image-rendering: pixelated;
-  image-rendering: -moz-crisp-edges;
-  image-rendering: crisp-edges;
+  object-position: center;
+  image-rendering: auto;
+  display: block;
 }
 
 .dialog-content {
@@ -1135,15 +1153,16 @@ body {
   border: 2px solid var(--gold);
   border-radius: 4px;
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .holmes-avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  image-rendering: pixelated;
-  image-rendering: -moz-crisp-edges;
-  image-rendering: crisp-edges;
+  object-position: center;
+  image-rendering: auto;
+  display: block;
 }
 
 .holmes-title {

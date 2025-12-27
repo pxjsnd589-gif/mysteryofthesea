@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>生成 Favicon</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      background: #1a1a2e;
+      color: #d4a574;
+      padding: 40px;
+      text-align: center;
+    }
+    canvas {
+      border: 2px solid #d4a574;
+      margin: 20px;
+      image-rendering: pixelated;
+    }
+    button {
+      background: #d4a574;
+      color: #1a1a2e;
+      border: none;
+      padding: 15px 30px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 10px;
+    }
+    button:hover {
+      background: #f4d03f;
+    }
+  </style>
+</head>
+<body>
+  <h1>🕵️ 海雾迷踪 Favicon 生成器</h1>
+  <p>点击下载按钮保存为 favicon.ico，放到 game 文件夹根目录</p>
+  
+  <canvas id="favicon" width="32" height="32"></canvas>
+  
+  <div>
+    <button onclick="downloadFavicon()">下载 favicon.ico</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('favicon');
+    const ctx = canvas.getContext('2d');
+    
+    // 绘制像素风格的放大镜图标
+    function drawFavicon() {
+      // 背景
+      ctx.fillStyle = '#1a1a2e';
+      ctx.fillRect(0, 0, 32, 32);
+      
+      // 放大镜镜面（圆形）
+      ctx.fillStyle = '#d4a574';
+      ctx.beginPath();
+      ctx.arc(13, 13, 8, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // 镜面内部（深色）
+      ctx.fillStyle = '#2d2d44';
+      ctx.beginPath();
+      ctx.arc(13, 13, 6, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // 高光
+      ctx.fillStyle = '#f4d03f';
+      ctx.fillRect(11, 10, 2, 2);
+      
+      // 手柄
+      ctx.strokeStyle = '#d4a574';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(19, 19);
+      ctx.lineTo(27, 27);
+      ctx.stroke();
+      
+      // 手柄末端
+      ctx.fillStyle = '#d4a574';
+      ctx.fillRect(26, 26, 3, 3);
+    }
+    
+    drawFavicon();
+    
+    function downloadFavicon() {
+      // 创建一个临时的16x16 canvas用于ICO格式
+      const smallCanvas = document.createElement('canvas');
+      smallCanvas.width = 16;
+      smallCanvas.height = 16;
+      const smallCtx = smallCanvas.getContext('2d');
+      
+      // 缩放绘制
+      smallCtx.drawImage(canvas, 0, 0, 32, 32, 0, 0, 16, 16);
+      
+      // 下载为PNG（浏览器会自动识别为favicon）
+      const link = document.createElement('a');
+      link.download = 'favicon.ico';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      
+      alert('已下载！请将 favicon.ico 放到 game 文件夹根目录，然后在 index.html 的 <head> 中添加：\n<link rel="icon" type="image/x-icon" href="favicon.ico">');
+    }
+  </script>
+</body>
+</html>

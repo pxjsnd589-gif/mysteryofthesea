@@ -47,6 +47,9 @@
       <!-- 线索获得画面 -->
       <section id="clue-screen" class="screen hidden">
         <div class="clue-card">
+          <div class="clue-portrait">
+            <img id="clue-portrait-img" src="" alt="线索">
+          </div>
           <h3>🔎 发现线索！</h3>
           <p id="clue-content"></p>
           <button class="pixel-btn" id="clue-continue-btn">继续</button>
@@ -110,7 +113,7 @@
       <div class="holmes-chat-container">
         <div class="holmes-header">
           <div class="holmes-avatar">
-            🕵️
+            <img src="assets/portraits/holmes.png" alt="福尔摩斯" onerror="this.style.display='none'; this.parentElement.innerHTML='🕵️';">
           </div>
           <div class="holmes-title">
             <span class="holmes-name">夏洛克·福尔摩斯</span>

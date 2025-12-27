@@ -21,6 +21,16 @@ const CHARACTER_PORTRAITS = {
   '酒保': 'bartender.png',
   'clerk': 'clerk.png',
   '店员': 'clerk.png',
+  // 特殊物品头像
+  '打印的代码卡': 'codecard.png',
+  'code_card_view': 'codecard.png',
+  // 线索相关
+  '线索': 'clues.png',
+  '关键线索': 'clues.png',
+  '打印代码卡': 'clues.png',  // Day 1 线索标题
+  '揉皱的餐巾纸': 'clues.png',  // Day 2 线索标题
+  '神秘录音': 'clues.png',  // Day 3 线索标题
+  '最终罪证': 'clues.png',  // Day 4 线索标题
   // 系统消息使用默认头像
   '提示': 'default.png',
   '调查': 'default.png',
@@ -140,8 +150,8 @@ function renderExplore() {
   if (sceneId) {
     const bgDiv = document.createElement('div');
     bgDiv.className = 'scene-background';
-    // 优先使用PNG，如果不存在则使用SVG
-    bgDiv.style.backgroundImage = `url('assets/poi/${sceneId}.png'), url('assets/poi/${sceneId}.svg')`;
+    // 使用PNG格式的场景图片
+    bgDiv.style.backgroundImage = `url('assets/poi/${sceneId}.png')`;
     
     // 将背景横幅插入到探索屏幕的开头
     const exploreScreen = document.getElementById('explore-screen');
@@ -293,12 +303,21 @@ function handlePuzzleInteract(poi, dayData) {
   if (!puzzle || puzzle.id !== poi.puzzleId) return;
   
   if (isPuzzleSolved(puzzle.id)) {
-    showDialog('已解决', '你已经解开了这个谜题。');
+    showDialog('已解决', '你已经解开了这个谜题。', poi.id);
     return;
   }
   
-  // 打开谜题面板
-  openPuzzlePanel(puzzle);
+  // 如果是代码卡，先显示描述对话框，使用代码卡头像
+  if (poi.id === 'code_card_view' || poi.name === '打印的代码卡') {
+    showDialog(poi.name, poi.description, poi.id);
+    // 延迟打开谜题面板，让玩家先看到代码卡
+    setTimeout(() => {
+      openPuzzlePanel(puzzle);
+    }, 100);
+  } else {
+    // 其他谜题直接打开面板
+    openPuzzlePanel(puzzle);
+  }
 }
 
 /**
@@ -411,6 +430,23 @@ function renderClueGained(keyClue) {
       <strong>${keyClue.title}</strong><br><br>
       ${keyClue.description.replace(/\n/g, '<br>')}
     `;
+  }
+  
+  // 设置线索头像
+  const cluePortrait = document.getElementById('clue-portrait-img');
+  if (cluePortrait) {
+    const portraitFile = CHARACTER_PORTRAITS[keyClue.title] || CHARACTER_PORTRAITS['线索'] || CHARACTER_PORTRAITS['default'];
+    cluePortrait.src = `assets/portraits/${portraitFile}`;
+    cluePortrait.alt = keyClue.title;
+    
+    cluePortrait.onerror = () => {
+      cluePortrait.style.display = 'none';
+      const portraitDiv = cluePortrait.parentElement;
+      if (portraitDiv) {
+        portraitDiv.style.background = 'var(--bg-dark)';
+        portraitDiv.innerHTML = `<div style="font-size: 48px; line-height: 100px;">🔎</div>`;
+      }
+    };
   }
   
   addClue(keyClue);

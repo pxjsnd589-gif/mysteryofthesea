@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>生成线索占位图</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      background: #1a1a2e;
+      color: #d4a574;
+      padding: 40px;
+      text-align: center;
+    }
+    
+    canvas {
+      border: 3px solid #d4a574;
+      margin: 20px;
+      image-rendering: pixelated;
+    }
+    
+    button {
+      background: #d4a574;
+      color: #1a1a2e;
+      border: none;
+      padding: 15px 30px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 10px;
+    }
+    
+    button:hover {
+      background: #f4d03f;
+    }
+    
+    h1 {
+      color: #f4d03f;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔎 生成线索占位图 (clues.png)</h1>
+  <p>点击下载按钮保存为 clues.png，放到 game/assets/portraits/ 文件夹</p>
+  
+  <canvas id="canvas" width="256" height="256"></canvas>
+  
+  <div>
+    <button onclick="downloadImage()">⬇️ 下载 clues.png</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const size = 256;
+    
+    // 绘制像素风格的放大镜+文档图标
+    function drawCluesIcon() {
+      // 背景渐变
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#2d3d44');
+      gradient.addColorStop(1, '#1a2a34');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+      
+      // 装饰性网格
+      ctx.strokeStyle = 'rgba(212, 165, 116, 0.1)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < size; i += 32) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, size);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, i);
+        ctx.lineTo(size, i);
+        ctx.stroke();
+      }
+      
+      // 边框
+      ctx.strokeStyle = '#d4a574';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(2, 2, size - 4, size - 4);
+      
+      // 绘制文档图标（像素风格）
+      const pixelSize = 8;
+      const docPattern = [
+        [0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0],
+        [0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0],
+        [0,0,0,1,1,0,0,0,0,0,0,1,1,1,0,0],
+        [0,0,0,1,1,0,0,0,0,0,0,0,1,1,0,0],
+        [0,0,0,1,1,0,0,0,0,0,0,0,1,1,0,0],
+        [0,0,0,1,1,1,1,1,1,0,0,0,1,1,0,0],
+        [0,0,0,1,1,0,0,0,0,0,0,0,1,1,0,0],
+        [0,0,0,1,1,0,0,0,0,0,0,0,1,1,0,0],
+        [0,0,0,1,1,1,1,1,1,0,0,0,1,1,0,0],
+        [0,0,0,1,1,0,0,0,0,0,0,0,1,1,0,0],
+        [0,0,0,1,1,0,0,0,0,0,0,0,1,1,0,0],
+        [0,0,0,1,1,1,1,1,1,0,0,0,1,1,0,0],
+        [0,0,0,1,1,0,0,0,0,0,0,0,1,1,0,0],
+        [0,0,0,1,1,0,0,0,0,0,0,0,1,1,0,0],
+        [0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+      ];
+      
+      // 绘制文档
+      ctx.fillStyle = '#d4a574';
+      const offsetX = 64;
+      const offsetY = 32;
+      for (let y = 0; y < 16; y++) {
+        for (let x = 0; x < 16; x++) {
+          if (docPattern[y][x] === 1) {
+            ctx.fillRect(offsetX + x * pixelSize, offsetY + y * pixelSize, pixelSize, pixelSize);
+          }
+        }
+      }
+      
+      // 绘制放大镜（在右下角）
+      const magX = 160;
+      const magY = 140;
+      
+      // 镜面
+      ctx.strokeStyle = '#f4d03f';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(magX, magY, 24, 0, Math.PI * 2);
+      ctx.stroke();
+      
+      // 镜面内部
+      ctx.fillStyle = 'rgba(244, 208, 63, 0.2)';
+      ctx.beginPath();
+      ctx.arc(magX, magY, 20, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // 高光
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(magX - 8, magY - 8, 6, 6);
+      
+      // 手柄
+      ctx.strokeStyle = '#f4d03f';
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(magX + 17, magY + 17);
+      ctx.lineTo(magX + 35, magY + 35);
+      ctx.stroke();
+      
+      // 手柄末端
+      ctx.fillStyle = '#f4d03f';
+      ctx.fillRect(magX + 32, magY + 32, 8, 8);
+    }
+    
+    drawCluesIcon();
+    
+    function downloadImage() {
+      const link = document.createElement('a');
+      link.download = 'clues.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      alert('已下载！请将 clues.png 放到 game/assets/portraits/ 文件夹');
+    }
+  </script>
+</body>
+</html>
