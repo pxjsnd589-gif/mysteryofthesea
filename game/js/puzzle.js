@@ -603,25 +603,12 @@ function handleFinaleChoice(option, puzzle) {
   markDayComplete();
   markPuzzleSolved(puzzle.id);
   
-  // 显示结果
-  showFinaleResult(option);
-}
-
-function showFinaleResult(option) {
-  const container = document.getElementById('puzzle-content');
-  container.innerHTML = `
-    <div class="finale-result">
-      <h3>你的选择</h3>
-      <p class="choice-text">${option.text}</p>
-      <p class="result-text">${option.result}</p>
-    </div>
-  `;
+  // 关闭谜题面板
+  closePuzzlePanel();
   
-  // 延迟后进入结局
-  setTimeout(() => {
-    transitionTo(GameState.ENDING);
-    renderEnding(option);
-  }, 3000);
+  // 直接进入结局画面，传递选择信息
+  transitionTo(GameState.ENDING);
+  renderEnding(option);
 }
 
 // ==================== 通用函数 ====================

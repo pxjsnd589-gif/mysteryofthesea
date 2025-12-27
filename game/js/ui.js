@@ -526,7 +526,19 @@ function renderEnding(finaleChoice = null) {
     <div class="ending-subtitle">${ending.title}</div>
   `;
   
-  document.getElementById('ending-text').textContent = ending.text;
+  // 如果有终局选择，显示玩家的选择
+  let choiceHtml = '';
+  if (finaleChoice) {
+    choiceHtml = `
+      <div class="player-choice">
+        <h4>📋 你的选择</h4>
+        <p class="choice-text">${finaleChoice.text}</p>
+        <p class="choice-result">${finaleChoice.result}</p>
+      </div>
+    `;
+  }
+  
+  document.getElementById('ending-text').innerHTML = choiceHtml + `<p class="ending-story">${ending.text}</p>`;
   
   const summary = document.getElementById('ending-summary');
   summary.innerHTML = `

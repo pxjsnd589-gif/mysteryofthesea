@@ -440,6 +440,42 @@ body {
   white-space: pre-line;
 }
 
+.player-choice {
+  background: rgba(212, 165, 116, 0.1);
+  border: 2px solid var(--gold);
+  border-radius: 4px;
+  padding: 16px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.player-choice h4 {
+  color: var(--gold);
+  font-size: 16px;
+  margin: 0 0 12px 0;
+  font-family: 'VT323', monospace;
+}
+
+.choice-text {
+  font-size: 14px;
+  color: var(--text-light);
+  margin: 8px 0;
+  font-weight: bold;
+}
+
+.choice-result {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin: 8px 0;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.ending-story {
+  margin-top: 16px;
+  line-height: 1.8;
+}
+
 #ending-summary {
   background: rgba(0,0,0,0.3);
   padding: 20px;
