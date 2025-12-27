@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>重玩功能测试</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/character-theme.css">
+</head>
+<body>
+  <div id="game-container">
+    <header id="hud">
+      <div class="hud-item" id="day-display">Day 4/4</div>
+      <div class="hud-item" id="score-display">Score: 85</div>
+      <button class="pixel-btn" id="clues-btn">📜 线索</button>
+      <button class="pixel-btn" id="holmes-btn">🔍 Ask Holmes</button>
+    </header>
+
+    <main id="main-view">
+      <!-- 结局画面测试 -->
+      <section id="ending-screen" class="screen">
+        <div class="ending-card good">
+          <h2 id="ending-title">🏆 完美破案</h2>
+          <p id="ending-text">凭借出色的推理能力和果断的行动，你成功救出了香葱，并协助警方一举捣毁了「深渊之眼」组织。克拉克被捕归案，市长亲自向你致谢。福尔摩斯露出了赞许的微笑：「华生，你今天的表现堪称完美。」
+
+香葱安然无恙，海雾镇重归平静。你的名字将被载入苏格兰场的荣誉簿。</p>
+          <div id="ending-summary">
+            <p><strong>最终得分：85</strong></p>
+            <p>你做出了所有正确的选择，展现了真正侦探的素质。</p>
+            <p style="margin-top: 12px;">收集线索：4/4</p>
+            <p>收集证据：3/3</p>
+          </div>
+          <button class="pixel-btn large" id="replay-btn">🔄 重新开始</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // 简化的测试脚本
+    document.getElementById('replay-btn').addEventListener('click', () => {
+      console.log('Replay button clicked!');
+      alert('重玩按钮工作正常！\n\n在实际游戏中，这会：\n1. 重置所有游戏状态\n2. 清除存档\n3. 返回开场画面');
+      
+      // 模拟返回开场
+      if (confirm('是否返回游戏主页测试完整流程？')) {
+        window.location.href = 'index.html';
+      }
+    });
+    
+    // 测试按钮可见性
+    window.addEventListener('load', () => {
+      const btn = document.getElementById('replay-btn');
+      console.log('Replay button found:', btn !== null);
+      console.log('Button display:', window.getComputedStyle(btn).display);
+      console.log('Button visibility:', window.getComputedStyle(btn).visibility);
+      console.log('Button pointer-events:', window.getComputedStyle(btn).pointerEvents);
+      
+      // 高亮按钮以便测试
+      setTimeout(() => {
+        btn.style.animation = 'pulse 1s infinite';
+      }, 1000);
+    });
+  </script>
+  
+  <style>
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); box-shadow: 0 0 20px rgba(212, 175, 55, 0.6); }
+    }
+  </style>
+</body>
+</html>

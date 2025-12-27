@@ -457,6 +457,11 @@ function renderEnding(finaleChoice = null) {
   const ending = calculateEnding(finaleChoice);
   const endingCard = document.querySelector('.ending-card');
   
+  if (!endingCard) {
+    console.error('Ending card not found!');
+    return;
+  }
+  
   endingCard.className = 'ending-card ' + gameState.endingUnlocked;
   
   document.getElementById('ending-title').textContent = ending.title;
@@ -469,6 +474,16 @@ function renderEnding(finaleChoice = null) {
     <p style="margin-top: 12px;">收集线索：${gameState.clues.length}/4</p>
     <p>收集证据：${gameState.evidence.length}/3</p>
   `;
+  
+  // 确保重玩按钮可见并可点击
+  const replayBtn = document.getElementById('replay-btn');
+  if (replayBtn) {
+    replayBtn.style.display = 'block';
+    replayBtn.style.pointerEvents = 'auto';
+    console.log('Replay button is visible and clickable');
+  } else {
+    console.error('Replay button not found!');
+  }
 }
 
 /**

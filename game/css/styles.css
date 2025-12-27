@@ -381,6 +381,11 @@ body {
   font-size: 14px;
 }
 
+#replay-btn {
+  margin-top: 20px;
+  display: inline-block;
+}
+
 /* ==================== 对话框 ==================== */
 #dialog-box {
   position: fixed;
@@ -1311,4 +1316,70 @@ body {
   #hud .pixel-btn {
     margin-left: 0;
   }
+}
+
+
+/* ==================== 蛇形二进制谜题 ==================== */
+.snake-binary {
+  background: var(--bg-dark);
+  padding: 20px;
+  border: 2px solid var(--gold);
+  margin: 16px 0;
+}
+
+.snake-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  font-family: 'VT323', monospace;
+  font-size: 24px;
+}
+
+.snake-row.reverse {
+  flex-direction: row-reverse;
+}
+
+.snake-row .arrow {
+  color: var(--gold);
+  font-size: 28px;
+  font-weight: bold;
+  min-width: 40px;
+  text-align: center;
+}
+
+.snake-row .bit {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  background: var(--bg-medium);
+  border: 2px solid var(--fog-gray);
+  color: var(--text);
+  transition: all 0.2s;
+}
+
+.snake-row .bit:hover {
+  background: var(--bg-light);
+  border-color: var(--gold);
+  transform: scale(1.1);
+}
+
+.snake-hint {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 14px;
+  margin-top: 16px;
+  font-style: italic;
+}
+
+.card-hint {
+  background: rgba(212, 165, 116, 0.1);
+  border-left: 3px solid var(--gold);
+  padding: 12px;
+  margin: 12px 0;
+  font-size: 14px;
+  color: var(--text-dim);
+  font-style: italic;
 }

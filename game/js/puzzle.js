@@ -39,6 +39,7 @@ function initPuzzle(puzzle) {
       initClockPathPuzzle(puzzle);
       break;
     case 'binaryDecode':
+    case 'snakeBinary':
       initBinaryDecodePuzzle(puzzle);
       break;
     case 'morseDial':
@@ -331,18 +332,54 @@ function resetCurrentLine() {
 
 function initBinaryDecodePuzzle(puzzle) {
   const container = document.getElementById('puzzle-content');
+  
+  // 检查是否是新的"斗折蛇行"类型
+  const isSnakeType = puzzle.type === 'snakeBinary';
+  
   container.innerHTML = `
     <div class="puzzle-binary">
       <div class="binary-card">
         <h4>💳 代码卡</h4>
-        <div class="binary-groups" id="binary-groups"></div>
+        <div class="card-hint">${puzzle.cardHint || '提示：「开 = 1，关 = 0」'}</div>
+        ${isSnakeType ? `
+          <div class="snake-binary">
+            <div class="snake-row">
+              <span class="arrow">→</span>
+              <span class="bit">0</span>
+              <span class="bit">1</span>
+              <span class="bit">0</span>
+              <span class="bit">0</span>
+              <span class="bit">0</span>
+              <span class="bit">1</span>
+            </div>
+            <div class="snake-row reverse">
+              <span class="arrow">←</span>
+              <span class="bit">0</span>
+              <span class="bit">1</span>
+              <span class="bit">0</span>
+              <span class="bit">0</span>
+              <span class="bit">1</span>
+              <span class="bit">0</span>
+            </div>
+            <p class="snake-hint">按箭头方向斗折蛇行读取数字</p>
+          </div>
+        ` : `
+          <div class="binary-groups" id="binary-groups"></div>
+        `}
       </div>
       <div class="binary-helper">
         <button class="pixel-btn small" id="show-helper-btn">💡 显示转换提示</button>
         <div class="helper-content hidden" id="helper-content">
-          <p>二进制转十进制：从右往左</p>
-          <p>位值: 128 64 32 16 8 4 2 1</p>
-          <p>把值为1的位相加即可</p>
+          ${isSnakeType ? `
+            <p>1. 按箭头方向读取：0 1 0 0 0 1（→）然后 0 1 0 0 1 0（←）</p>
+            <p>2. 连起来：0 0 1 1 0 0 0 0 0 1 0 1</p>
+            <p>3. 分成三组：0011 | 0000 | 0101</p>
+            <p>4. 转换：3 | 0 | 5 = 305</p>
+          ` : `
+            <p>二进制转十进制：从右往左</p>
+            <p>位值: 128 64 32 16 8 4 2 1</p>
+            <p>把值为1的位相加即可</p>
+          `}
         </div>
       </div>
       <div class="binary-input">
@@ -359,19 +396,21 @@ function initBinaryDecodePuzzle(puzzle) {
     </div>
   `;
   
-  // 渲染二进制组
-  const groupsContainer = document.getElementById('binary-groups');
-  puzzle.binaryGroups.forEach((group, idx) => {
-    const groupDiv = document.createElement('div');
-    groupDiv.className = 'binary-group';
-    groupDiv.innerHTML = `
-      <span class="group-label">第${idx + 1}组:</span>
-      <span class="binary-digits">${group.split('').map(b => 
-        `<span class="bit ${b === '1' ? 'on' : 'off'}">${b}</span>`
-      ).join('')}</span>
-    `;
-    groupsContainer.appendChild(groupDiv);
-  });
+  // 如果不是蛇形类型，渲染传统的二进制组
+  if (!isSnakeType && puzzle.binaryGroups) {
+    const groupsContainer = document.getElementById('binary-groups');
+    puzzle.binaryGroups.forEach((group, idx) => {
+      const groupDiv = document.createElement('div');
+      groupDiv.className = 'binary-group';
+      groupDiv.innerHTML = `
+        <span class="group-label">第${idx + 1}组:</span>
+        <span class="binary-digits">${group.split('').map(b => 
+          `<span class="bit ${b === '1' ? 'on' : 'off'}">${b}</span>`
+        ).join('')}</span>
+      `;
+      groupsContainer.appendChild(groupDiv);
+    });
+  }
   
   // 绑定事件
   document.getElementById('show-helper-btn').addEventListener('click', () => {
@@ -397,6 +436,7 @@ function initBinaryDecodePuzzle(puzzle) {
   
   currentPuzzleState.userInputs = ['', '', ''];
 }
+
 
 // ==================== 摩斯电码谜题 ====================
 

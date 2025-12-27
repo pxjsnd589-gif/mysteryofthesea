@@ -318,6 +318,16 @@ function calculateEnding(finaleChoice = null) {
 function resetGame() {
   initGameState();
   clearSave();
+  
+  // 重置谜题状态
+  if (typeof resetPuzzleState === 'function') {
+    resetPuzzleState();
+  }
+  
+  // 重置 Holmes 对话历史（在 ui.js 中定义）
+  if (typeof holmesChatHistory !== 'undefined') {
+    holmesChatHistory = [];
+  }
 }
 
 /**

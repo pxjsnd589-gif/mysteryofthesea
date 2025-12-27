@@ -54,10 +54,34 @@ function bindEvents() {
   
   // 重玩按钮
   document.getElementById('replay-btn')?.addEventListener('click', () => {
+    console.log('Replay button clicked - resetting game...');
+    
+    // 重置游戏状态
     resetGame();
+    
+    // 重置 Holmes 对话历史
     holmesChatHistory = [];
+    
+    // 重置谜题状态
+    if (typeof resetPuzzleState === 'function') {
+      resetPuzzleState();
+    }
+    
+    // 关闭所有面板
+    hideCluesPanel();
+    hideHolmesPanel();
+    if (document.getElementById('puzzle-panel')) {
+      document.getElementById('puzzle-panel').classList.add('hidden');
+    }
+    if (document.getElementById('overlay')) {
+      document.getElementById('overlay').classList.add('hidden');
+    }
+    
+    // 切换到开场画面
     transitionTo(GameState.INTRO);
     renderIntro();
+    
+    console.log('Game reset complete!');
   });
 
   // 线索面板
