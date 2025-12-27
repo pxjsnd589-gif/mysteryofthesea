@@ -126,8 +126,22 @@ function renderExplore() {
   
   UI.poiMap.innerHTML = '';
   
-  // 场景背景已通过CSS设置，不需要在这里添加
-  // 如果需要动态背景，应该设置到 #explore-screen 而不是 #poi-map
+  // 添加场景背景横幅（在POI地图之前）
+  const sceneId = dayData.sceneId;
+  if (sceneId) {
+    const bgDiv = document.createElement('div');
+    bgDiv.className = 'scene-background';
+    // 优先使用PNG，如果不存在则使用SVG
+    bgDiv.style.backgroundImage = `url('assets/poi/${sceneId}.png'), url('assets/poi/${sceneId}.svg')`;
+    
+    // 将背景横幅插入到探索屏幕的开头
+    const exploreScreen = document.getElementById('explore-screen');
+    const existingBg = exploreScreen.querySelector('.scene-background');
+    if (existingBg) {
+      existingBg.remove();
+    }
+    exploreScreen.insertBefore(bgDiv, UI.poiMap);
+  }
   
   dayData.pois.forEach(poi => {
     const card = document.createElement('div');
