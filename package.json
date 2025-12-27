@@ -1,0 +1,18 @@
+{
+  "name": "holmes-assist-game",
+  "version": "1.0.0",
+  "description": "海雾迷踪 - 维多利亚时期推理解谜游戏",
+  "scripts": {
+    "vercel-build": "echo 'No build needed - static site'",
+    "start": "cd game && python3 -m http.server 8000",
+    "dev": "cd game && python3 -m http.server 8000"
+  },
+  "keywords": [
+    "game",
+    "detective",
+    "puzzle",
+    "pixel-art"
+  ],
+  "author": "FlameAI Studio",
+  "license": "MIT"
+}
