@@ -54,17 +54,27 @@ function bindEvents() {
   
   // 重玩按钮
   document.getElementById('replay-btn')?.addEventListener('click', () => {
-    console.log('Replay button clicked - resetting game...');
+    console.log('=== REPLAY BUTTON CLICKED ===');
+    console.log('Current state before reset:', {
+      day: gameState.day,
+      score: gameState.score,
+      clues: gameState.clues.length,
+      currentState: gameState.currentState
+    });
     
-    // 重置游戏状态
+    // 重置游戏状态（会清除 localStorage 和所有状态）
     resetGame();
     
     // 重置 Holmes 对话历史
-    holmesChatHistory = [];
+    if (typeof holmesChatHistory !== 'undefined') {
+      holmesChatHistory = [];
+      console.log('Holmes chat history cleared');
+    }
     
     // 重置谜题状态
     if (typeof resetPuzzleState === 'function') {
       resetPuzzleState();
+      console.log('Puzzle state reset');
     }
     
     // 关闭所有面板
@@ -76,12 +86,19 @@ function bindEvents() {
     if (document.getElementById('overlay')) {
       document.getElementById('overlay').classList.add('hidden');
     }
+    console.log('All panels closed');
     
     // 切换到开场画面
     transitionTo(GameState.INTRO);
     renderIntro();
     
-    console.log('Game reset complete!');
+    console.log('=== GAME RESET COMPLETE ===');
+    console.log('New state:', {
+      day: gameState.day,
+      score: gameState.score,
+      clues: gameState.clues.length,
+      currentState: gameState.currentState
+    });
   });
 
   // 线索面板

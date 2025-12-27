@@ -316,7 +316,12 @@ function calculateEnding(finaleChoice = null) {
  * 重置游戏
  */
 function resetGame() {
+  console.log('Resetting game state...');
+  
+  // 重置游戏状态到初始值
   initGameState();
+  
+  // 清除 localStorage 存档
   clearSave();
   
   // 重置谜题状态
@@ -328,6 +333,15 @@ function resetGame() {
   if (typeof holmesChatHistory !== 'undefined') {
     holmesChatHistory = [];
   }
+  
+  console.log('Game state reset complete:', {
+    day: gameState.day,
+    score: gameState.score,
+    clues: gameState.clues.length,
+    items: gameState.items.length,
+    evidence: gameState.evidence.length,
+    currentState: gameState.currentState
+  });
 }
 
 /**
