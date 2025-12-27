@@ -27,7 +27,6 @@ const CHARACTER_PORTRAITS = {
   '发现': 'default.png',
   '系统': 'default.png',
   'default': 'default.png'
-}
 };
 
 // DOM 元素缓存
