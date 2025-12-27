@@ -4,20 +4,30 @@
 
 // 角色头像映射
 const CHARACTER_PORTRAITS = {
-  'watson': 'watson.svg',
-  '华生': 'watson.svg',
-  'holmes': 'holmes.svg',
-  '福尔摩斯': 'holmes.svg',
-  'xiangcong': 'xiangcong.svg',
-  '香葱': 'xiangcong.svg',
-  'guard': 'guard.svg',
-  '警卫': 'guard.svg',
-  'newsboy': 'newsboy.svg',
-  '报童': 'newsboy.svg',
-  'docker': 'docker.svg',
-  'bartender': 'bartender.svg',
-  'clerk': 'clerk.svg',
-  'default': 'default.svg'
+  'watson': 'watson.png',
+  '华生': 'watson.png',
+  'holmes': 'holmes.png',
+  '福尔摩斯': 'holmes.png',
+  'xiangcong': 'xiangcong.png',
+  '香葱': 'xiangcong.png',
+  'guard': 'guard.png',
+  '警卫': 'guard.png',
+  '警察': 'guard.png',
+  'newsboy': 'newsboy.png',
+  '报童': 'newsboy.png',
+  'docker': 'docker.png',
+  '码头工人': 'docker.png',
+  'bartender': 'bartender.png',
+  '酒保': 'bartender.png',
+  'clerk': 'clerk.png',
+  '店员': 'clerk.png',
+  // 系统消息使用默认头像
+  '提示': 'default.png',
+  '调查': 'default.png',
+  '发现': 'default.png',
+  '系统': 'default.png',
+  'default': 'default.png'
+}
 };
 
 // DOM 元素缓存
