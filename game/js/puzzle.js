@@ -441,6 +441,9 @@ function initBinaryDecodePuzzle(puzzle) {
   
   currentPuzzleState.userInputs = ['', '', ''];
   console.log('Binary puzzle initialized, userInputs:', currentPuzzleState.userInputs);
+  
+  // 初始化时检查按钮状态
+  checkPuzzleComplete();
 }
 
 
@@ -648,7 +651,9 @@ function checkPuzzleComplete() {
       break;
     case 'binaryDecode':
     case 'snakeBinary':
-      isComplete = currentPuzzleState.userInputs.filter(d => d).length === 3;
+      const filledInputs = currentPuzzleState.userInputs.filter(d => d);
+      console.log('Binary puzzle check - userInputs:', currentPuzzleState.userInputs, 'filled:', filledInputs, 'length:', filledInputs.length);
+      isComplete = filledInputs.length === 3;
       console.log('Checking puzzle complete for binary:', currentPuzzleState.userInputs, 'isComplete:', isComplete);
       break;
     case 'morseDial':
