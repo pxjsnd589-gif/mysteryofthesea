@@ -641,6 +641,7 @@ function checkPuzzleComplete() {
       }
       break;
     case 'binaryDecode':
+    case 'snakeBinary':
       isComplete = currentPuzzleState.userInputs.filter(d => d).length === 3;
       break;
     case 'morseDial':
