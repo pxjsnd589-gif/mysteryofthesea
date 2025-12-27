@@ -361,24 +361,71 @@ body {
 
 /* ==================== 结局画面 ==================== */
 .ending-card {
+  position: relative;
   background: var(--bg-medium);
   border: 3px solid var(--gold);
   padding: 40px;
   max-width: 600px;
   text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
 }
 
 .ending-card.good {
   border-color: var(--success);
+  box-shadow: 0 8px 32px rgba(76, 175, 80, 0.3);
 }
 
 .ending-card.bad {
   border-color: var(--error);
 }
 
-#ending-title {
+.ending-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  font-size: 24px;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: all 0.2s;
+}
+
+.ending-close-btn:hover {
+  background: var(--gold);
+  color: var(--bg-dark);
+  transform: scale(1.1);
+}
+
+.ending-celebration {
+  font-size: 48px;
+  margin-bottom: 16px;
+  animation: celebrate 1s ease-in-out;
+}
+
+@keyframes celebrate {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.ending-congrats {
   font-family: 'VT323', monospace;
-  font-size: 32px;
+  font-size: 28px;
+  margin-bottom: 8px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.ending-subtitle {
+  font-family: 'VT323', monospace;
+  font-size: 24px;
+  opacity: 0.9;
+}
+
+#ending-title {
   margin-bottom: 20px;
 }
 
@@ -394,15 +441,78 @@ body {
 }
 
 #ending-summary {
-  background: rgba(0,0,0,0.2);
-  padding: 16px;
+  background: rgba(0,0,0,0.3);
+  padding: 20px;
   margin-bottom: 24px;
   font-size: 14px;
+  border-radius: 4px;
+}
+
+.ending-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(212, 165, 116, 0.3);
+  border-radius: 4px;
+}
+
+.stat-item.highlight {
+  border-color: var(--gold);
+  background: rgba(212, 165, 116, 0.1);
+}
+
+.stat-label {
+  font-size: 12px;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-value {
+  font-family: 'VT323', monospace;
+  font-size: 28px;
+  color: var(--gold);
+}
+
+.stat-item.highlight .stat-value {
+  font-size: 36px;
+  text-shadow: 0 0 10px rgba(212, 165, 116, 0.5);
+}
+
+.ending-message {
+  margin: 16px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-light);
+}
+
+.ending-thanks {
+  margin-top: 16px;
+  font-size: 16px;
+  color: var(--gold);
+  font-style: italic;
+}
+
+.ending-actions {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
 }
 
 #replay-btn {
-  margin-top: 20px;
   display: inline-block;
+  font-size: 16px;
+  padding: 12px 32px;
 }
 
 /* ==================== 对话框 ==================== */

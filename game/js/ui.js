@@ -500,18 +500,63 @@ function renderEnding(finaleChoice = null) {
   
   endingCard.className = 'ending-card ' + gameState.endingUnlocked;
   
-  document.getElementById('ending-title').textContent = ending.title;
+  // 根据结局类型设置庆祝图标
+  const celebrationDiv = document.querySelector('.ending-celebration');
+  if (celebrationDiv) {
+    const celebrationIcons = {
+      'good': '🎉🏆✨',
+      'normal': '👏📋✓',
+      'bad': '💭📖🔍'
+    };
+    celebrationDiv.textContent = celebrationIcons[gameState.endingUnlocked] || '🎉';
+  }
+  
+  // 添加恭喜文案
+  const congratsMessages = {
+    'good': '🎊 恭喜！完美破案！',
+    'normal': '👍 干得不错！案件告破！',
+    'bad': '💪 虽有遗憾，但你已尽力！'
+  };
+  
+  const congratsText = congratsMessages[gameState.endingUnlocked] || '游戏结束';
+  
+  document.getElementById('ending-title').innerHTML = `
+    <div class="ending-congrats">${congratsText}</div>
+    <div class="ending-subtitle">${ending.title}</div>
+  `;
+  
   document.getElementById('ending-text').textContent = ending.text;
   
   const summary = document.getElementById('ending-summary');
   summary.innerHTML = `
-    <p><strong>最终得分：${gameState.score}</strong></p>
-    <p>${ending.summary}</p>
-    <p style="margin-top: 12px;">收集线索：${gameState.clues.length}/4</p>
-    <p>收集证据：${gameState.evidence.length}/3</p>
+    <div class="ending-stats">
+      <div class="stat-item highlight">
+        <span class="stat-label">最终得分</span>
+        <span class="stat-value">${gameState.score}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">收集线索</span>
+        <span class="stat-value">${gameState.clues.length}/4</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">收集证据</span>
+        <span class="stat-value">${gameState.evidence.length}/3</span>
+      </div>
+    </div>
+    <p class="ending-message">${ending.summary}</p>
+    <p class="ending-thanks">感谢你与华生一起破解了这个案件！🎩</p>
   `;
   
-  // 确保重玩按钮可见并可点击
+  // 确保关闭按钮和重玩按钮可见并可点击
+  const closeBtn = document.getElementById('ending-close-btn');
+  if (closeBtn) {
+    closeBtn.style.display = 'block';
+    closeBtn.onclick = () => {
+      // 关闭结局画面，返回到开始画面
+      showScreen('intro-screen');
+    };
+  }
+  
   const replayBtn = document.getElementById('replay-btn');
   if (replayBtn) {
     replayBtn.style.display = 'block';
