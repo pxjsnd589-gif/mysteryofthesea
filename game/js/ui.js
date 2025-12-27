@@ -126,6 +126,15 @@ function renderExplore() {
   
   UI.poiMap.innerHTML = '';
   
+  // 添加场景背景
+  const sceneId = dayData.sceneId;
+  if (sceneId) {
+    const bgDiv = document.createElement('div');
+    bgDiv.className = 'scene-background';
+    bgDiv.style.backgroundImage = `url('assets/poi/${sceneId}.svg')`;
+    UI.poiMap.appendChild(bgDiv);
+  }
+  
   dayData.pois.forEach(poi => {
     const card = document.createElement('div');
     card.className = 'poi-card';
