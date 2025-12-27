@@ -488,6 +488,7 @@ function renderDayEnd() {
  * 渲染结局画面
  */
 function renderEnding(finaleChoice = null) {
+  console.log('renderEnding called, finaleChoice:', finaleChoice);
   showScreen('ending-screen');
   
   const ending = calculateEnding(finaleChoice);
@@ -551,20 +552,37 @@ function renderEnding(finaleChoice = null) {
   const closeBtn = document.getElementById('ending-close-btn');
   if (closeBtn) {
     closeBtn.style.display = 'block';
+    closeBtn.style.visibility = 'visible';
+    closeBtn.style.opacity = '1';
     closeBtn.onclick = () => {
+      console.log('Close button clicked');
       // 关闭结局画面，返回到开始画面
       showScreen('intro-screen');
     };
+    console.log('Close button configured');
+  } else {
+    console.error('Close button not found!');
   }
   
   const replayBtn = document.getElementById('replay-btn');
   if (replayBtn) {
-    replayBtn.style.display = 'block';
+    replayBtn.style.display = 'inline-block';
+    replayBtn.style.visibility = 'visible';
+    replayBtn.style.opacity = '1';
     replayBtn.style.pointerEvents = 'auto';
-    console.log('Replay button is visible and clickable');
+    replayBtn.disabled = false;
+    console.log('Replay button configured:', {
+      display: replayBtn.style.display,
+      visibility: replayBtn.style.visibility,
+      opacity: replayBtn.style.opacity,
+      pointerEvents: replayBtn.style.pointerEvents,
+      disabled: replayBtn.disabled
+    });
   } else {
     console.error('Replay button not found!');
   }
+  
+  console.log('renderEnding complete');
 }
 
 /**

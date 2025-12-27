@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>测试结局画面</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/victorian-pixel-theme.css">
+  <link rel="stylesheet" href="css/character-theme.css">
+</head>
+<body>
+  <div id="game-container">
+    <section id="ending-screen" class="screen">
+      <div class="ending-card good">
+        <button class="ending-close-btn" id="ending-close-btn">×</button>
+        <div class="ending-celebration">🎉🏆✨</div>
+        <h2 id="ending-title">
+          <div class="ending-congrats">🎊 恭喜！完美破案！</div>
+          <div class="ending-subtitle">🏆 完美破案</div>
+        </h2>
+        <p id="ending-text">凭借出色的推理能力和果断的行动，你成功救出了香葱，并协助警方一举捣毁了「深渊之眼」组织。</p>
+        <div id="ending-summary">
+          <div class="ending-stats">
+            <div class="stat-item highlight">
+              <span class="stat-label">最终得分</span>
+              <span class="stat-value">85</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">收集线索</span>
+              <span class="stat-value">4/4</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">收集证据</span>
+              <span class="stat-value">3/3</span>
+            </div>
+          </div>
+          <p class="ending-message">你做出了所有正确的选择，展现了真正侦探的素质。</p>
+          <p class="ending-thanks">感谢你与华生一起破解了这个案件！🎩</p>
+        </div>
+        <div class="ending-actions">
+          <button class="pixel-btn large primary" id="replay-btn">🔄 重新开始</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.getElementById('ending-close-btn').addEventListener('click', () => {
+      alert('关闭按钮点击！');
+    });
+    
+    document.getElementById('replay-btn').addEventListener('click', () => {
+      alert('重新开始按钮点击！');
+    });
+  </script>
+</body>
+</html>
