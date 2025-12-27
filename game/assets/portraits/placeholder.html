@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>生成占位图片</title>
+  <style>
+    body { 
+      font-family: monospace; 
+      padding: 20px; 
+      background: #1a1a2e;
+      color: #e8e8e8;
+    }
+    canvas { 
+      border: 2px solid #d4af37; 
+      margin: 10px;
+      image-rendering: pixelated;
+    }
+    button {
+      background: #d4af37;
+      color: #0f0f1a;
+      border: 3px solid #e8e8e8;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    .section {
+      margin: 20px 0;
+      padding: 20px;
+      background: #2d2d44;
+      border: 2px solid #d4af37;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎨 生成角色占位图片</h1>
+  
+  <div class="section">
+    <h2>说明</h2>
+    <p>这个页面可以帮你生成临时的占位图片，直到你保存真实的角色图片。</p>
+    <p>点击下面的按钮生成并下载占位图片。</p>
+  </div>
+
+  <div class="section">
+    <h2>华生 (Watson)</h2>
+    <canvas id="watson" width="128" height="128"></canvas>
+    <br>
+    <button onclick="downloadCanvas('watson', 'watson.png')">下载 watson.png</button>
+  </div>
+
+  <div class="section">
+    <h2>福尔摩斯 (Holmes)</h2>
+    <canvas id="holmes" width="128" height="128"></canvas>
+    <br>
+    <button onclick="downloadCanvas('holmes', 'holmes.png')">下载 holmes.png</button>
+  </div>
+
+  <div class="section">
+    <h2>香葱 (Xiangcong)</h2>
+    <canvas id="xiangcong" width="128" height="128"></canvas>
+    <br>
+    <button onclick="downloadCanvas('xiangcong', 'xiangcong.png')">下载 xiangcong.png</button>
+  </div>
+
+  <script>
+    // 绘制像素风格的占位图
+    function drawPlaceholder(canvasId, emoji, color) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      
+      // 背景
+      ctx.fillStyle = '#2d2d44';
+      ctx.fillRect(0, 0, 128, 128);
+      
+      // 边框
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(2, 2, 124, 124);
+      
+      // 表情符号
+      ctx.font = '64px Arial';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(emoji, 64, 64);
+    }
+    
+    // 下载canvas为图片
+    function downloadCanvas(canvasId, filename) {
+      const canvas = document.getElementById(canvasId);
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+    
+    // 初始化
+    drawPlaceholder('watson', '👨‍⚕️', '#8b6f47');
+    drawPlaceholder('holmes', '🕵️', '#d4af37');
+    drawPlaceholder('xiangcong', '👸', '#d4698f');
+  </script>
+</body>
+</html>

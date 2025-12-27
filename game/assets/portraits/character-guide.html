@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>角色形象指南</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      background: #1a1a2e;
+      color: #e8e8e8;
+      padding: 40px;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    h1 {
+      color: #f4d03f;
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 40px;
+      text-shadow: 3px 3px 0 #8b0000;
+    }
+    .character-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    .character-card {
+      background: #2d2d44;
+      border: 3px solid #d4af37;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 4px 4px 0 #0f0f1a;
+    }
+    .character-card h2 {
+      color: #d4af37;
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+    .character-preview {
+      width: 100%;
+      height: 200px;
+      background: #1a1a2e;
+      border: 2px solid #6b7b8c;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+    }
+    .character-info {
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .character-info strong {
+      color: #f4d03f;
+    }
+    .instructions {
+      background: #2d2d44;
+      border: 3px solid #e67e22;
+      padding: 25px;
+      margin-top: 30px;
+    }
+    .instructions h3 {
+      color: #e67e22;
+      margin-bottom: 15px;
+    }
+    .instructions ol {
+      margin-left: 20px;
+    }
+    .instructions li {
+      margin-bottom: 10px;
+    }
+    .file-list {
+      background: #1a1a2e;
+      padding: 15px;
+      margin-top: 15px;
+      border-left: 3px solid #27ae60;
+    }
+    .file-list code {
+      color: #27ae60;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎭 海雾迷踪 - 角色形象指南</h1>
+    
+    <div class="character-grid">
+      <div class="character-card">
+        <h2>华生医生</h2>
+        <div class="character-preview">👨‍⚕️</div>
+        <div class="character-info">
+          <p><strong>角色定位：</strong>玩家扮演的主角</p>
+          <p><strong>外观特征：</strong>戴眼镜，拿笔记本，棕色格子西装</p>
+          <p><strong>性格：</strong>细心、理性、善于记录</p>
+          <p><strong>文件名：</strong><code>watson.png</code></p>
+        </div>
+      </div>
+      
+      <div class="character-card">
+        <h2>夏洛克·福尔摩斯</h2>
+        <div class="character-preview">🕵️</div>
+        <div class="character-info">
+          <p><strong>角色定位：</strong>提示系统NPC</p>
+          <p><strong>外观特征：</strong>猎鹿帽，烟斗，放大镜，灰绿色风衣</p>
+          <p><strong>性格：</strong>睿智、冷静、略带傲慢</p>
+          <p><strong>文件名：</strong><code>holmes.png</code></p>
+        </div>
+      </div>
+      
+      <div class="character-card">
+        <h2>香葱小姐</h2>
+        <div class="character-preview">👸</div>
+        <div class="character-info">
+          <p><strong>角色定位：</strong>被绑架的市长千金</p>
+          <p><strong>外观特征：</strong>皇冠，紫红色宫廷裙，蓝宝石项链</p>
+          <p><strong>性格：</strong>优雅、坚强、聪慧</p>
+          <p><strong>文件名：</strong><code>xiangcong.png</code></p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="instructions">
+      <h3>📋 如何使用角色形象</h3>
+      <ol>
+        <li>将提供的三个角色像素图保存到 <code>game/assets/portraits/</code> 目录</li>
+        <li>文件命名规则：
+          <div class="file-list">
+            <code>watson.png</code> - 华生医生<br>
+            <code>holmes.png</code> - 福尔摩斯<br>
+            <code>xiangcong.png</code> - 香葱小姐
+          </div>
+        </li>
+        <li>推荐图片尺寸：<strong>128x128 像素</strong></li>
+        <li>格式：<strong>PNG</strong>（支持透明背景）</li>
+        <li>保存后刷新游戏页面，角色头像将自动显示在对话框中</li>
+      </ol>
+      
+      <h3 style="margin-top: 25px;">🎨 UI 设计风格</h3>
+      <p>游戏采用<strong>像素艺术风格</strong>，配色方案基于维多利亚时期的氛围：</p>
+      <ul style="margin-left: 20px; margin-top: 10px;">
+        <li><strong>主色调：</strong>深蓝灰（#1a1a2e）、中灰蓝（#2d2d44）</li>
+        <li><strong>强调色：</strong>金色（#d4af37）、暖黄（#f4d03f）</li>
+        <li><strong>辅助色：</strong>雾灰（#6b7b8c）、印章红（#8b0000）</li>
+        <li><strong>角色色：</strong>华生-棕色系、福尔摩斯-灰绿系、香葱-紫红系</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

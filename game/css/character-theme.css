@@ -1,0 +1,173 @@
+/**
+ * 角色主题样式补充
+ * 为三个主要角色添加专属配色和动画效果
+ */
+
+/* ========== 角色主题色变量 ========== */
+:root {
+  --watson-primary: #8b6f47;
+  --watson-secondary: #a0826d;
+  --holmes-primary: #d4af37;
+  --holmes-secondary: #f4d03f;
+  --xiangcong-primary: #d4698f;
+  --xiangcong-secondary: #8b4789;
+}
+
+/* ========== 对话框角色主题 ========== */
+#dialog-box[data-character="watson"] .dialog-portrait,
+#dialog-box[data-character="华生"] .dialog-portrait {
+  border-color: var(--watson-primary);
+  box-shadow: 0 0 15px rgba(139, 111, 71, 0.4);
+}
+
+#dialog-box[data-character="holmes"] .dialog-portrait,
+#dialog-box[data-character="福尔摩斯"] .dialog-portrait {
+  border-color: var(--holmes-primary);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+#dialog-box[data-character="xiangcong"] .dialog-portrait,
+#dialog-box[data-character="香葱"] .dialog-portrait {
+  border-color: var(--xiangcong-primary);
+  box-shadow: 0 0 15px rgba(212, 105, 143, 0.4);
+}
+
+/* ========== 角色名称颜色 ========== */
+#dialog-name[data-character="watson"],
+#dialog-name[data-character="华生"] {
+  color: var(--watson-secondary) !important;
+}
+
+#dialog-name[data-character="holmes"],
+#dialog-name[data-character="福尔摩斯"] {
+  color: var(--holmes-secondary) !important;
+}
+
+#dialog-name[data-character="xiangcong"],
+#dialog-name[data-character="香葱"] {
+  color: var(--xiangcong-primary) !important;
+}
+
+/* ========== 福尔摩斯面板主题 ========== */
+.holmes-chat-container {
+  background: linear-gradient(135deg, #2d2d44 0%, #252540 100%);
+}
+
+.holmes-header {
+  background: linear-gradient(180deg, #1a1a2e 0%, #0f0f1a 100%);
+}
+
+.holmes-avatar {
+  position: relative;
+}
+
+.holmes-avatar::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 2px solid var(--holmes-primary);
+  opacity: 0;
+  animation: holmesPulse 2s ease-in-out infinite;
+}
+
+@keyframes holmesPulse {
+  0%, 100% { opacity: 0; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.1); }
+}
+
+/* ========== 聊天消息主题 ========== */
+.chat-message.holmes {
+  background: linear-gradient(135deg, #3d3d5c 0%, #2d2d44 100%);
+  border-left-color: var(--holmes-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.chat-message.holmes::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--holmes-primary) 0%, var(--holmes-secondary) 100%);
+}
+
+.chat-message.watson {
+  background: linear-gradient(135deg, #3d3d5c 0%, #35354f 100%);
+  border-left-color: var(--watson-primary);
+}
+
+.chat-message.watson::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--watson-primary) 0%, var(--watson-secondary) 100%);
+}
+
+/* ========== 像素艺术增强 ========== */
+.dialog-portrait img,
+.holmes-avatar img {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  -ms-interpolation-mode: nearest-neighbor;
+}
+
+/* ========== 对话框入场动画 ========== */
+#dialog-box {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ========== 头像闪光效果 ========== */
+.dialog-portrait::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 70%
+  );
+  animation: shine 3s ease-in-out infinite;
+}
+
+@keyframes shine {
+  0%, 100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+/* ========== 响应式调整 ========== */
+@media (max-width: 600px) {
+  .dialog-portrait {
+    width: 64px;
+    height: 64px;
+  }
+  
+  .holmes-avatar {
+    width: 48px;
+    height: 48px;
+  }
+  
+  #dialog-name {
+    font-size: 13px;
+  }
+}

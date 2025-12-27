@@ -1,0 +1,321 @@
+{
+  "title": "海雾迷踪",
+  "subtitle": "Holmes Assist",
+  "intro": "维多利亚时期，海雾弥漫的港口小镇。市长的女儿香葱在三天前神秘失踪，一封匿名信威胁：四天内不交出赎金，后果自负。苏格兰场束手无策，福尔摩斯先生委托你——华生医生，深入调查此案。时间紧迫，每一个选择都至关重要...",
+  "days": [
+    {
+      "dayIndex": 1,
+      "sceneId": "study",
+      "title": "第一天：书房密码",
+      "introText": "【头条】市长千金香葱小姐失踪！\n\n据悉，香葱小姐于三日前深夜从市政厅官邸消失。你在她的书房发现了一些奇怪的物件...\n\n今日目标：破解书房中的密码，找到绑匪留下的线索。",
+      "pois": [
+        {
+          "id": "letter",
+          "name": "神秘信纸",
+          "icon": "📜",
+          "description": "一张泛黄的信纸，上面写着四行奇怪的数字序列。",
+          "interactType": "examine",
+          "content": {
+            "title": "信纸内容",
+            "lines": [
+              "10 → 2 → 8 → 4",
+              "12 → 6",
+              "9 → 3 → 11 → 5 → 7 → 1",
+              "12 → 6"
+            ],
+            "hint": "这些数字...像是某种轨迹？"
+          }
+        },
+        {
+          "id": "clock",
+          "name": "圆盘时钟",
+          "icon": "🕐",
+          "description": "墙上挂着一个古老的圆盘时钟，12个刻度清晰可见。",
+          "interactType": "puzzle",
+          "puzzleId": "clock_path"
+        },
+        {
+          "id": "chest",
+          "name": "上锁宝箱",
+          "icon": "📦",
+          "description": "一个精致的木质宝箱，需要4位数字密码才能打开。",
+          "interactType": "locked",
+          "requiresPuzzle": "clock_path",
+          "unlockReward": {
+            "item": "code_card",
+            "description": "宝箱打开了！里面有一张打印代码卡..."
+          }
+        }
+      ],
+      "puzzle": {
+        "id": "clock_path",
+        "type": "clockPath",
+        "title": "时间的轨迹",
+        "description": "把信纸上的数字当作钟面刻度，按顺序连线，看看画出什么形状。",
+        "inputs": [
+          {"line": "10 → 2 → 8 → 4", "answer": "2"},
+          {"line": "12 → 6", "answer": "0"},
+          {"line": "9 → 3 → 11 → 5 → 7 → 1", "answer": "7"},
+          {"line": "12 → 6", "answer": "1"}
+        ],
+        "solution": "2071",
+        "attemptLimit": 2,
+        "hints": {
+          "light": "把数字当作钟面刻度，从第一个点连到第二个点，再连到第三个...",
+          "strong": "第一行 10→2→8→4 连起来像数字「2」"
+        },
+        "successUnlocks": ["chest"],
+        "successText": "咔嗒！宝箱的锁应声打开！"
+      },
+      "keyClue": {
+        "id": "clue_day1",
+        "title": "打印代码卡",
+        "description": "一张机器打印的卡片，上面有三组二进制数字：00000011 00000000 00000101"
+      },
+      "holmesHint": "华生，那张信纸上的数字序列很有规律。想象一下，如果把它们画在钟面上会是什么样子？"
+    },
+    {
+      "dayIndex": 2,
+      "sceneId": "town",
+      "title": "第二天：机器的语言",
+      "introText": "【快讯】神秘代码卡指向小镇！\n\n昨日在书房发现的代码卡似乎隐藏着某个地址。小镇的旅店门牌都是三位数...\n\n今日目标：破译代码卡上的二进制数字，找到正确的房间。",
+      "pois": [
+        {
+          "id": "code_card_view",
+          "name": "代码卡",
+          "icon": "💳",
+          "description": "昨天从宝箱中获得的打印代码卡。",
+          "interactType": "puzzle",
+          "puzzleId": "binary_decode"
+        },
+        {
+          "id": "inn_board",
+          "name": "旅店门牌墙",
+          "icon": "🏨",
+          "description": "海雾旅店的门牌一览：101, 102, 201, 202, 301, 302, 303, 304, 305...",
+          "interactType": "examine",
+          "content": {
+            "title": "旅店房间",
+            "text": "三层楼的旅店，房间号从101到305。你需要找到正确的房间。"
+          }
+        },
+        {
+          "id": "room_305",
+          "name": "305房间",
+          "icon": "🚪",
+          "description": "旅店三楼尽头的房间，门上挂着「请勿打扰」的牌子。",
+          "interactType": "locked",
+          "requiresPuzzle": "binary_decode",
+          "unlockReward": {
+            "item": "napkin",
+            "description": "房间里空无一人，但桌上有一张揉皱的餐巾纸..."
+          }
+        }
+      ],
+      "puzzle": {
+        "id": "binary_decode",
+        "type": "binaryDecode",
+        "title": "机器的语言",
+        "description": "代码卡上的三组数字是二进制编码。1代表开，0代表关。把每组转换成十进制数字。",
+        "binaryGroups": ["00000011", "00000000", "00000101"],
+        "solution": "305",
+        "attemptLimit": 2,
+        "hints": {
+          "light": "二进制转十进制：从右往左，每位的值是 1,2,4,8,16,32,64,128...",
+          "strong": "00000011 = 2+1 = 3，00000000 = 0，00000101 = 4+1 = 5"
+        },
+        "successUnlocks": ["room_305"],
+        "successText": "305！你找到了正确的房间号！"
+      },
+      "keyClue": {
+        "id": "clue_day2",
+        "title": "揉皱的餐巾纸",
+        "description": "餐巾纸上用墨水写着一串奇怪的符号：\n---.. ..... ....- ----. ..--- -....\n看起来像是摩斯电码..."
+      },
+      "holmesHint": "华生，计算机的世界只有0和1。把这些二进制数转换成我们熟悉的十进制，答案就会浮现。"
+    },
+    {
+      "dayIndex": 3,
+      "sceneId": "inn305",
+      "title": "第三天：无声的求救",
+      "introText": "【独家】305房间发现神秘信息！\n\n餐巾纸上的摩斯电码似乎是一个电话号码。房间里有一部老式按键电话...\n\n今日目标：破译摩斯电码，拨打正确的电话号码。",
+      "pois": [
+        {
+          "id": "napkin_view",
+          "name": "餐巾纸",
+          "icon": "🧻",
+          "description": "昨天发现的餐巾纸，上面有摩斯电码。",
+          "interactType": "puzzle",
+          "puzzleId": "morse_dial"
+        },
+        {
+          "id": "morse_chart",
+          "name": "摩斯电码表",
+          "icon": "📋",
+          "description": "墙上贴着一张紧急联络代码表，包含数字0-9的摩斯电码。",
+          "interactType": "examine",
+          "content": {
+            "title": "摩斯电码数字表",
+            "codes": {
+              "0": "-----",
+              "1": ".----",
+              "2": "..---",
+              "3": "...--",
+              "4": "....-",
+              "5": ".....",
+              "6": "-....",
+              "7": "--...",
+              "8": "---..",
+              "9": "----."
+            }
+          }
+        },
+        {
+          "id": "phone",
+          "name": "老式电话",
+          "icon": "📞",
+          "description": "一部老式按键电话，可以拨打6位数号码。",
+          "interactType": "locked",
+          "requiresPuzzle": "morse_dial",
+          "unlockReward": {
+            "item": "recording",
+            "description": "电话接通了！一段沙哑的录音响起..."
+          }
+        }
+      ],
+      "puzzle": {
+        "id": "morse_dial",
+        "type": "morseDial",
+        "title": "无声的求救",
+        "description": "餐巾纸上的摩斯电码代表一个6位数电话号码。对照墙上的电码表进行翻译。",
+        "morseSequence": ["---..", ".....", "....-", "----.", "..---", "-...."],
+        "solution": "854926",
+        "attemptLimit": 2,
+        "hints": {
+          "light": "每组符号对应一个数字。短横是点(.)，长横是划(-)。",
+          "strong": "第一组 ---.. 对照表是数字 8"
+        },
+        "successUnlocks": ["phone"],
+        "successText": "电话拨通了！"
+      },
+      "recording": {
+        "text": "「...旅店大厅...油画背后...证据...警察马上就到...」",
+        "hint": "录音提到了旅店大厅的油画！"
+      },
+      "keyClue": {
+        "id": "clue_day3",
+        "title": "神秘录音",
+        "description": "电话录音提到：旅店大厅的「时间静止」油画背后藏有重要证据。警察即将到来..."
+      },
+      "holmesHint": "华生，摩斯电码是一种古老但有效的通讯方式。点和划的组合代表不同的字符。"
+    },
+    {
+      "dayIndex": 4,
+      "sceneId": "innHall",
+      "title": "第四天：终局抉择",
+      "introText": "【紧急】最后期限已至！\n\n录音提到的证据就在旅店大厅的油画背后。警察即将到来，你必须做出最终选择...\n\n今日目标：取得证据，做出最终抉择！",
+      "pois": [
+        {
+          "id": "painting",
+          "name": "「时间静止」油画",
+          "icon": "🖼️",
+          "description": "大厅墙上挂着一幅名为「时间静止」的油画，画框似乎可以移动。",
+          "interactType": "examine",
+          "content": {
+            "title": "油画背后",
+            "text": "你小心地移开油画，发现了一个暗格！里面有一本账本、一枚徽章和一份名单。"
+          },
+          "givesEvidence": true
+        },
+        {
+          "id": "evidence_ledger",
+          "name": "秘密账本",
+          "icon": "📒",
+          "description": "记录着「深渊之眼」组织的资金往来。",
+          "interactType": "evidence",
+          "requiresEvidence": true
+        },
+        {
+          "id": "evidence_badge",
+          "name": "组织徽章",
+          "icon": "🔱",
+          "description": "一枚章鱼图案的徽章，是组织成员的身份标识。",
+          "interactType": "evidence",
+          "requiresEvidence": true
+        },
+        {
+          "id": "evidence_list",
+          "name": "成员名单",
+          "icon": "📋",
+          "description": "一份组织核心成员的名单，包括几位政要的名字。",
+          "interactType": "evidence",
+          "requiresEvidence": true
+        }
+      ],
+      "puzzle": {
+        "id": "finale_choice",
+        "type": "finaleChoice",
+        "title": "最终抉择",
+        "description": "警察即将到来。你手中握有关键证据，香葱的下落也已查明。你将如何行动？",
+        "options": [
+          {
+            "id": "safe_handover",
+            "text": "立刻交给警察 - 稳妥但可能放跑头目",
+            "scoreModifier": 0,
+            "ending": "normal",
+            "result": "你将证据交给了警察。虽然香葱获救，但组织头目趁乱逃脱..."
+          },
+          {
+            "id": "rescue_first",
+            "text": "先救香葱再交证据 - 风险大但回报高",
+            "scoreModifier": 10,
+            "ending": "good",
+            "result": "你冒险先救出了香葱，然后将完整证据交给警方。组织被一网打尽！"
+          },
+          {
+            "id": "trap_boss",
+            "text": "设局引出头目 - 高风险高回报",
+            "scoreModifier": -5,
+            "ending": "variable",
+            "result": "你试图引蛇出洞，但计划出了差错..."
+          }
+        ]
+      },
+      "keyClue": {
+        "id": "clue_day4",
+        "title": "最终罪证",
+        "description": "账本、徽章、名单——这些证据足以扳倒整个「深渊之眼」组织。"
+      },
+      "holmesHint": "华生，证据已经齐全。现在是做出选择的时候了。记住，最稳妥的选择不一定是最好的选择。"
+    }
+  ],
+  "scoring": {
+    "puzzleFirstTry": 25,
+    "puzzleSecondTry": 15,
+    "puzzleThirdTry": 5,
+    "puzzleWithStrongHint": -10,
+    "explorationBonus": 5,
+    "holmesLightHint": -3,
+    "holmesStrongHint": -8
+  },
+  "endings": {
+    "good": {
+      "threshold": 75,
+      "title": "🏆 完美破案",
+      "text": "凭借出色的推理能力和果断的行动，你成功救出了香葱，并协助警方一举捣毁了「深渊之眼」组织。克拉克被捕归案，市长亲自向你致谢。福尔摩斯露出了赞许的微笑：「华生，你今天的表现堪称完美。」\n\n香葱安然无恙，海雾镇重归平静。你的名字将被载入苏格兰场的荣誉簿。",
+      "summary": "你做出了所有正确的选择，展现了真正侦探的素质。"
+    },
+    "normal": {
+      "threshold": 45,
+      "title": "📋 案件告破",
+      "text": "虽然过程中有些波折，但你最终还是救出了香葱。「深渊之眼」组织的核心成员逃脱了几人，但主要头目已被抓获。市长对结果表示满意，福尔摩斯点点头：「还算不错，华生，但仍有进步空间。」\n\n香葱平安归来，但组织的残余势力仍在暗处蠢蠢欲动...",
+      "summary": "你完成了任务，但错过了一些关键线索。"
+    },
+    "bad": {
+      "threshold": 0,
+      "title": "💀 功亏一篑",
+      "text": "由于多次判断失误，你错过了最佳救援时机。当你终于找到废弃工厂时，组织已经转移了香葱。虽然警方后来在港口截获了逃跑的船只，但香葱在混乱中受了伤。福尔摩斯叹了口气：「华生，这次我们都有责任...」\n\n案件虽然告破，但代价惨重。你决心在下一次调查中更加谨慎。",
+      "summary": "太多错误的选择导致了糟糕的结局。"
+    }
+  }
+}

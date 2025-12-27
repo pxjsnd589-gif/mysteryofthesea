@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>海雾迷踪 - Holmes Assist</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/character-theme.css">
+</head>
+<body>
+  <div id="game-container">
+    <!-- HUD -->
+    <header id="hud">
+      <div class="hud-item" id="day-display">Day 1/4</div>
+      <div class="hud-item" id="score-display">Score: 0</div>
+      <button class="pixel-btn" id="clues-btn">📜 线索</button>
+      <button class="pixel-btn" id="holmes-btn">🔍 Ask Holmes</button>
+    </header>
+
+    <!-- 主视图区域 -->
+    <main id="main-view">
+      <!-- 开场画面 -->
+      <section id="intro-screen" class="screen">
+        <div class="intro-content">
+          <h1 class="pixel-title">海雾迷踪</h1>
+          <p class="intro-text">维多利亚时期，海雾弥漫的港口小镇...</p>
+          <button class="pixel-btn large" id="start-btn">开始调查</button>
+        </div>
+      </section>
+
+      <!-- 日报画面 -->
+      <section id="daystart-screen" class="screen hidden">
+        <div class="newspaper">
+          <h2 class="newspaper-title">📰 海雾日报</h2>
+          <h3 id="daystart-title"></h3>
+          <p id="newspaper-content"></p>
+          <button class="pixel-btn" id="explore-btn">开始探索</button>
+        </div>
+      </section>
+
+      <!-- POI 探索地图 -->
+      <section id="explore-screen" class="screen hidden">
+        <div id="poi-map"></div>
+      </section>
+
+      <!-- 线索获得画面 -->
+      <section id="clue-screen" class="screen hidden">
+        <div class="clue-card">
+          <h3>🔎 发现线索！</h3>
+          <p id="clue-content"></p>
+          <button class="pixel-btn" id="clue-continue-btn">继续</button>
+        </div>
+      </section>
+
+      <!-- 日结算画面 -->
+      <section id="dayend-screen" class="screen hidden">
+        <div class="dayend-card">
+          <h3 id="dayend-title"></h3>
+          <div id="dayend-result"></div>
+          <p id="dayend-score"></p>
+          <button class="pixel-btn" id="nextday-btn">进入下一天</button>
+        </div>
+      </section>
+
+      <!-- 结局画面 -->
+      <section id="ending-screen" class="screen hidden">
+        <div class="ending-card">
+          <h2 id="ending-title"></h2>
+          <p id="ending-text"></p>
+          <div id="ending-summary"></div>
+          <button class="pixel-btn large" id="replay-btn">重新开始</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 对话框 -->
+    <aside id="dialog-box" class="hidden">
+      <div class="dialog-portrait">
+        <img id="dialog-portrait-img" src="" alt="">
+      </div>
+      <div class="dialog-content">
+        <span id="dialog-name"></span>
+        <p id="dialog-text"></p>
+      </div>
+      <button class="pixel-btn small" id="dialog-close">×</button>
+    </aside>
+
+    <!-- 线索面板 -->
+    <aside id="clues-panel" class="hidden">
+      <h3>📜 已收集线索</h3>
+      <ul id="clues-list"></ul>
+      <button class="pixel-btn" id="clues-close">关闭</button>
+    </aside>
+
+    <!-- 谜题面板 -->
+    <aside id="puzzle-panel" class="hidden">
+      <div class="puzzle-container">
+        <div class="puzzle-header">
+          <h3 id="puzzle-title"></h3>
+          <button class="pixel-btn small" id="puzzle-close">×</button>
+        </div>
+        <p id="puzzle-desc"></p>
+        <div id="puzzle-content"></div>
+      </div>
+    </aside>
+
+    <!-- Holmes 对话面板 -->
+    <aside id="holmes-panel" class="hidden">
+      <div class="holmes-chat-container">
+        <div class="holmes-header">
+          <div class="holmes-avatar">
+            <img src="assets/portraits/holmes.svg" alt="福尔摩斯" onerror="this.style.display='none'; this.parentElement.innerHTML='🎩';">
+          </div>
+          <div class="holmes-title">
+            <span class="holmes-name">夏洛克·福尔摩斯</span>
+            <span class="holmes-subtitle">咨询侦探</span>
+          </div>
+          <button class="pixel-btn small" id="holmes-close">×</button>
+        </div>
+        <div class="holmes-chat-history" id="holmes-chat-history"></div>
+        <div class="holmes-input-area">
+          <div class="quick-questions">
+            <button class="pixel-btn small quick-q" data-type="hint">💡 请给我提示</button>
+            <button class="pixel-btn small quick-q" data-type="clue">🔍 分析线索</button>
+            <button class="pixel-btn small quick-q" data-type="summary">📋 案情总结</button>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="holmes-input" placeholder="向福尔摩斯提问..." />
+            <button class="pixel-btn primary" id="holmes-send">发送</button>
+          </div>
+          <p class="hint-cost">（每次对话扣除 3 分）</p>
+        </div>
+      </div>
+    </aside>
+    
+    <div id="overlay" class="overlay hidden"></div>
+  </div>
+
+  <script src="js/state.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/supabase.stub.js"></script>
+  <script src="js/zhipu.stub.js"></script>
+  <script src="js/puzzle.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
