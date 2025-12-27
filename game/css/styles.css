@@ -210,42 +210,49 @@ body {
   width: 100%;
   max-width: 600px;
   position: relative;
+  z-index: 10;
 }
 
-/* 场景背景 */
+/* 场景背景 - 修复布局 */
 .scene-background {
-  position: absolute;
-  top: -200px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 800px;
-  height: 200px;
+  position: fixed;
+  top: 60px;
+  left: 0;
+  right: 0;
+  bottom: 0;
   background-size: cover;
-  background-position: center;
+  background-position: center top;
   background-repeat: no-repeat;
-  opacity: 0.3;
+  opacity: 0.15;
   pointer-events: none;
-  border-radius: 8px;
+  z-index: 0;
   image-rendering: pixelated;
   image-rendering: -moz-crisp-edges;
   image-rendering: crisp-edges;
 }
 
+/* 确保内容在背景之上 */
+.screen {
+  position: relative;
+  z-index: 5;
+}
+
 .poi-card {
-  background: var(--bg-medium);
+  background: rgba(42, 38, 48, 0.95);
   border: 2px solid var(--bg-light);
   padding: 20px;
   text-align: center;
   cursor: pointer;
   transition: all 0.2s;
   position: relative;
+  backdrop-filter: blur(2px);
 }
 
 .poi-card:hover {
   border-color: var(--gold);
   transform: translateY(-4px);
   box-shadow: 0 4px 12px rgba(212, 165, 116, 0.3);
+  background: rgba(42, 38, 48, 0.98);
 }
 
 .poi-card.visited {
@@ -360,12 +367,14 @@ body {
   transform: translateX(-50%);
   width: 90%;
   max-width: 700px;
-  background: var(--bg-medium);
+  background: rgba(42, 38, 48, 0.98);
   border: 2px solid var(--gold);
   padding: 16px;
   display: flex;
   gap: 16px;
-  z-index: 100;
+  z-index: 200;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
 }
 
 #dialog-box.hidden {
@@ -381,6 +390,8 @@ body {
   overflow: hidden;
   position: relative;
   box-shadow: 0 0 15px rgba(212, 165, 116, 0.3);
+  z-index: 201;
+}
 }
 
 .dialog-portrait img {
@@ -421,14 +432,16 @@ body {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: var(--bg-medium);
+  background: rgba(42, 38, 48, 0.98);
   border: 2px solid var(--gold);
   padding: 24px;
   max-width: 500px;
   width: 90%;
   max-height: 80vh;
   overflow-y: auto;
-  z-index: 200;
+  z-index: 300;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
 }
 
 #clues-panel.hidden {

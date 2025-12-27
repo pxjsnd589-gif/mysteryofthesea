@@ -504,6 +504,34 @@ function showHolmesPanel() {
   UI.holmesPanel.classList.remove('hidden');
   document.getElementById('overlay').classList.remove('hidden');
   
+  // 设置福尔摩斯头像
+  const holmesAvatar = document.querySelector('.holmes-avatar');
+  if (holmesAvatar) {
+    // 检查是否已经有图片
+    if (!holmesAvatar.querySelector('img')) {
+      const img = document.createElement('img');
+      img.src = 'assets/portraits/holmes.png';
+      img.alt = '福尔摩斯';
+      img.style.width = '100%';
+      img.style.height = '100%';
+      img.style.objectFit = 'cover';
+      
+      img.onerror = () => {
+        // 如果图片加载失败，保持表情符号
+        console.log('福尔摩斯头像加载失败，使用默认图标');
+      };
+      
+      img.onload = () => {
+        // 图片加载成功，替换内容
+        holmesAvatar.innerHTML = '';
+        holmesAvatar.appendChild(img);
+      };
+      
+      // 先添加图片，如果失败会触发onerror
+      holmesAvatar.appendChild(img);
+    }
+  }
+  
   if (holmesChatHistory.length === 0) {
     const welcomeMsg = `华生，第${gameState.day}天的调查进展如何？有什么需要我帮忙分析的吗？`;
     holmesChatHistory.push({ sender: 'holmes', text: welcomeMsg });

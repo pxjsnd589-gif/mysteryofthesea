@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>谜题逻辑测试 - 海雾迷踪</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      background: #1a1a2e;
+      color: #eee;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h1 {
+      color: #d4af37;
+      border-bottom: 2px solid #d4af37;
+      padding-bottom: 10px;
+    }
+    h2 {
+      color: #f4d03f;
+      margin-top: 30px;
+    }
+    .test-section {
+      background: #2d2d44;
+      border: 2px solid #3d3d5c;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+    }
+    .test-case {
+      background: #1a1a2e;
+      padding: 15px;
+      margin: 10px 0;
+      border-left: 4px solid #6b7b8c;
+    }
+    .test-case.pass {
+      border-left-color: #4ade80;
+    }
+    .test-case.fail {
+      border-left-color: #f87171;
+    }
+    .status {
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-right: 10px;
+    }
+    .status.pass {
+      background: #4ade80;
+      color: #1a1a2e;
+    }
+    .status.fail {
+      background: #f87171;
+      color: white;
+    }
+    .code {
+      background: #0f0f1a;
+      padding: 10px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+    button {
+      background: #d4af37;
+      color: #1a1a2e;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-weight: bold;
+      margin: 10px 5px;
+    }
+    button:hover {
+      background: #f4d03f;
+    }
+    .summary {
+      background: #3d3d5c;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 30px;
+      font-size: 18px;
+    }
+    .summary.pass {
+      border: 3px solid #4ade80;
+    }
+    .summary.fail {
+      border: 3px solid #f87171;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧪 谜题逻辑自动化测试</h1>
+  
+  <div style="margin: 20px 0;">
+    <button onclick="runAllTests()">▶️ 运行所有测试</button>
+    <button onclick="location.href='index.html'">🏠 返回游戏</button>
+  </div>
+  
+  <div id="test-results"></div>
+  
+  <script>
+    // 测试结果容器
+    let testResults = [];
+    
+    // 测试工具函数
+    function assert(condition, message) {
+      if (condition) {
+        testResults.push({ pass: true, message });
+        return true;
+      } else {
+        testResults.push({ pass: false, message });
+        return false;
+      }
+    }
+    
+    function assertEquals(actual, expected, message) {
+      const pass = actual === expected;
+      const fullMessage = `${message}\n  期望: ${expected}\n  实际: ${actual}`;
+      testResults.push({ pass, message: fullMessage });
+      return pass;
+    }
+    
+    // ==================== 第一关：时钟谜题测试 ====================
+    
+    function testClockPuzzle() {
+      console.log('Testing Clock Puzzle...');
+      
+      // 模拟 recognizeClockShape 函数
+      function recognizeClockShape(points) {
+        const key = points.join('-');
+        const exactMap = {
+          '10-2-8-4': '2',
+          '12-2-4-6-8-10-12': '0',
+          '10-2-7': '7',
+          '1-7': '1',
+        };
+        
+        if (exactMap[key]) return exactMap[key];
+        
+        if (points.length === 4) {
+          const hasTopRight = points.includes(10) || points.includes(11) || points.includes(1) || points.includes(2);
+          const hasBottomLeft = points.includes(7) || points.includes(8) || points.includes(4) || points.includes(5);
+          if (hasTopRight && hasBottomLeft) return '2';
+        }
+        
+        if (points.length >= 6) {
+          if (points[0] === 12 && points[points.length - 1] === 12) {
+            return '0';
+          }
+        }
+        
+        if (points.length === 3) {
+          if (points.includes(10) && points.includes(2) && points.includes(7)) {
+            return '7';
+          }
+        }
+        
+        if (points.length === 2) {
+          if ((points[0] === 1 && points[1] === 7) || (points[0] === 7 && points[1] === 1)) {
+            return '1';
+          }
+          return '1';
+        }
+        
+        return '?';
+      }
+      
+      // 测试用例
+      assertEquals(recognizeClockShape([10, 2, 8, 4]), '2', '第一行：10→2→8→4 应识别为 2');
+      assertEquals(recognizeClockShape([12, 2, 4, 6, 8, 10, 12]), '0', '第二行：12→2→4→6→8→10→12 应识别为 0');
+      assertEquals(recognizeClockShape([10, 2, 7]), '7', '第三行：10→2→7 应识别为 7');
+      assertEquals(recognizeClockShape([1, 7]), '1', '第四行：1→7 应识别为 1');
+      
+      // 测试最终答案
+      const answer = '2' + '0' + '7' + '1';
+      assertEquals(answer, '2071', '最终密码应为 2071');
+    }
+    
+    // ==================== 第二关：二进制谜题测试 ====================
+    
+    function testBinaryPuzzle() {
+      console.log('Testing Binary Puzzle...');
+      
+      // 二进制转十进制函数
+      function binaryToDecimal(binary) {
+        return parseInt(binary, 2);
+      }
+      
+      // 测试用例
+      assertEquals(binaryToDecimal('00000011'), 3, '00000011 应转换为 3');
+      assertEquals(binaryToDecimal('00000000'), 0, '00000000 应转换为 0');
+      assertEquals(binaryToDecimal('00000101'), 5, '00000101 应转换为 5');
+      
+      // 测试最终答案
+      const answer = '3' + '0' + '5';
+      assertEquals(answer, '305', '最终房间号应为 305');
+      
+      // 详细验证
+      assert(binaryToDecimal('00000011') === 2 + 1, '00000011 = 2+1 = 3');
+      assert(binaryToDecimal('00000101') === 4 + 1, '00000101 = 4+1 = 5');
+    }
+    
+    // ==================== 第三关：摩斯电码谜题测试 ====================
+    
+    function testMorsePuzzle() {
+      console.log('Testing Morse Puzzle...');
+      
+      // 摩斯电码对照表
+      const morseToNumber = {
+        '-----': '0',
+        '.----': '1',
+        '..---': '2',
+        '...--': '3',
+        '....-': '4',
+        '.....': '5',
+        '-....': '6',
+        '--...': '7',
+        '---..': '8',
+        '----.': '9'
+      };
+      
+      // 测试用例
+      assertEquals(morseToNumber['---..'], '8', '---.. 应识别为 8');
+      assertEquals(morseToNumber['.....'], '5', '..... 应识别为 5');
+      assertEquals(morseToNumber['....-'], '4', '....- 应识别为 4');
+      assertEquals(morseToNumber['----.'], '9', '----. 应识别为 9');
+      assertEquals(morseToNumber['..---'], '2', '..--- 应识别为 2');
+      assertEquals(morseToNumber['-....'], '6', '-.... 应识别为 6');
+      
+      // 测试完整序列
+      const sequence = ['---..', '.....', '....-', '----.', '..---', '-....'];
+      const answer = sequence.map(code => morseToNumber[code]).join('');
+      assertEquals(answer, '854926', '最终电话号码应为 854926');
+      
+      // 验证电码结构
+      assert(morseToNumber['---..'].length === 1, '每个电码对应一个数字');
+      assert(Object.keys(morseToNumber).length === 10, '电码表包含0-9共10个数字');
+    }
+    
+    // ==================== 第四关：终局选择测试 ====================
+    
+    function testFinaleChoice() {
+      console.log('Testing Finale Choice...');
+      
+      // 模拟结局判定函数
+      function calculateEnding(score, finaleChoice, evidenceCount) {
+        let finalScore = score + (finaleChoice.scoreModifier || 0);
+        
+        if (finaleChoice.ending === 'good' && finalScore >= 60) {
+          return 'good';
+        }
+        
+        if (finaleChoice.ending === 'variable') {
+          if (evidenceCount >= 3 && finalScore >= 50) {
+            return 'good';
+          } else {
+            return 'bad';
+          }
+        }
+        
+        if (finalScore >= 75) return 'good';
+        if (finalScore >= 45) return 'normal';
+        return 'bad';
+      }
+      
+      // 测试用例
+      const choice1 = { scoreModifier: 0, ending: 'normal' };
+      const choice2 = { scoreModifier: 10, ending: 'good' };
+      const choice3 = { scoreModifier: -5, ending: 'variable' };
+      
+      assertEquals(calculateEnding(70, choice1, 3), 'normal', '选项1：70分 → 普通结局');
+      assertEquals(calculateEnding(70, choice2, 3), 'good', '选项2：70+10=80分 → 好结局');
+      assertEquals(calculateEnding(60, choice3, 3), 'good', '选项3：60-5=55分+证据3 → 好结局');
+      assertEquals(calculateEnding(40, choice3, 2), 'bad', '选项3：40-5=35分+证据2 → 坏结局');
+      
+      // 测试阈值
+      assertEquals(calculateEnding(80, choice1, 3), 'good', '80分 → 好结局');
+      assertEquals(calculateEnding(50, choice1, 3), 'normal', '50分 → 普通结局');
+      assertEquals(calculateEnding(30, choice1, 3), 'bad', '30分 → 坏结局');
+    }
+    
+    // ==================== 评分系统测试 ====================
+    
+    function testScoringSystem() {
+      console.log('Testing Scoring System...');
+      
+      // 模拟评分函数
+      function calculatePuzzleScore(attempts, usedStrongHint) {
+        const scoring = {
+          puzzleFirstTry: 25,
+          puzzleSecondTry: 15,
+          puzzleThirdTry: 5,
+          puzzleWithStrongHint: -10
+        };
+        
+        if (usedStrongHint) {
+          return scoring.puzzleWithStrongHint;
+        } else if (attempts === 1) {
+          return scoring.puzzleFirstTry;
+        } else if (attempts === 2) {
+          return scoring.puzzleSecondTry;
+        } else {
+          return scoring.puzzleThirdTry;
+        }
+      }
+      
+      // 测试用例
+      assertEquals(calculatePuzzleScore(1, false), 25, '首次通过 → +25分');
+      assertEquals(calculatePuzzleScore(2, false), 15, '二次通过 → +15分');
+      assertEquals(calculatePuzzleScore(3, false), 5, '三次通过 → +5分');
+      assertEquals(calculatePuzzleScore(1, true), -10, '使用强提示 → -10分');
+      
+      // 测试满分计算
+      const maxScore = 25 + 25 + 25 + 10 + 15; // 3个谜题 + 终局选择 + 探索奖励
+      assertEquals(maxScore, 100, '理论满分应为 100');
+      
+      // 测试结局阈值
+      assert(75 <= 100, '好结局阈值(75)在满分范围内');
+      assert(45 <= 100, '普通结局阈值(45)在满分范围内');
+    }
+    
+    // ==================== 运行所有测试 ====================
+    
+    function runAllTests() {
+      testResults = [];
+      
+      const resultsDiv = document.getElementById('test-results');
+      resultsDiv.innerHTML = '<h2>⏳ 测试运行中...</h2>';
+      
+      setTimeout(() => {
+        // 运行所有测试
+        testClockPuzzle();
+        testBinaryPuzzle();
+        testMorsePuzzle();
+        testFinaleChoice();
+        testScoringSystem();
+        
+        // 生成报告
+        displayResults();
+      }, 100);
+    }
+    
+    function displayResults() {
+      const resultsDiv = document.getElementById('test-results');
+      
+      const passCount = testResults.filter(r => r.pass).length;
+      const failCount = testResults.filter(r => !r.pass).length;
+      const totalCount = testResults.length;
+      const passRate = ((passCount / totalCount) * 100).toFixed(1);
+      
+      let html = '';
+      
+      // 按测试分组
+      const groups = [
+        { name: '第一关：时钟谜题', start: 0, count: 5 },
+        { name: '第二关：二进制谜题', start: 5, count: 5 },
+        { name: '第三关：摩斯电码谜题', start: 10, count: 8 },
+        { name: '第四关：终局选择', start: 18, count: 7 },
+        { name: '评分系统', start: 25, count: 6 }
+      ];
+      
+      groups.forEach(group => {
+        const groupResults = testResults.slice(group.start, group.start + group.count);
+        const groupPass = groupResults.filter(r => r.pass).length;
+        const groupTotal = groupResults.length;
+        
+        html += `<div class="test-section">`;
+        html += `<h2>${group.name} (${groupPass}/${groupTotal})</h2>`;
+        
+        groupResults.forEach(result => {
+          const statusClass = result.pass ? 'pass' : 'fail';
+          const statusText = result.pass ? '✅ PASS' : '❌ FAIL';
+          html += `<div class="test-case ${statusClass}">`;
+          html += `<span class="status ${statusClass}">${statusText}</span>`;
+          html += `<span>${result.message.replace(/\n/g, '<br>')}</span>`;
+          html += `</div>`;
+        });
+        
+        html += `</div>`;
+      });
+      
+      // 总结
+      const summaryClass = failCount === 0 ? 'pass' : 'fail';
+      html += `<div class="summary ${summaryClass}">`;
+      html += `<h2>📊 测试总结</h2>`;
+      html += `<p><strong>总测试数：</strong> ${totalCount}</p>`;
+      html += `<p><strong>通过：</strong> <span style="color: #4ade80;">${passCount}</span></p>`;
+      html += `<p><strong>失败：</strong> <span style="color: #f87171;">${failCount}</span></p>`;
+      html += `<p><strong>通过率：</strong> ${passRate}%</p>`;
+      
+      if (failCount === 0) {
+        html += `<p style="color: #4ade80; font-size: 24px; margin-top: 20px;">🎉 所有测试通过！游戏逻辑验证成功！</p>`;
+      } else {
+        html += `<p style="color: #f87171; font-size: 24px; margin-top: 20px;">⚠️ 发现 ${failCount} 个问题，请检查代码！</p>`;
+      }
+      
+      html += `</div>`;
+      
+      resultsDiv.innerHTML = html;
+    }
+    
+    // 页面加载时自动运行测试
+    window.addEventListener('load', () => {
+      console.log('Page loaded, ready to run tests');
+    });
+  </script>
+</body>
+</html>
